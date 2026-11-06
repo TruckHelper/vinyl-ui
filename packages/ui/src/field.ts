@@ -8,3 +8,4 @@ export * from './components/field/FieldGroup';
 export * from './components/field/FieldGroupLabel';
 export * from './components/field/FieldGroupWrapper';
 export * from './components/field/TextareaField';
+export * from './components/field/PasswordField';

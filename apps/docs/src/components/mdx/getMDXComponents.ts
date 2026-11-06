@@ -14,6 +14,7 @@ import HelpTextDemo from '../docs/HelpTextDemo';
 import HelpTextSample from '../docs/HelpTextSample';
 import NewsCardGrid from '../docs/NewsCardGrid';
 import Palette from '../docs/Palette';
+import PasswordFieldDemo from '../docs/PasswordFieldDemo';
 import Preview from '../docs/Preview';
 import ProcessDemo from '../docs/ProcessDemo';
 import PropsTable from '../docs/PropsTable';
@@ -91,6 +92,7 @@ const baseComponents: MDXComponents = {
   Section,
   Swatch,
   Palette,
+  PasswordFieldDemo,
   SelectDemo,
   SelectorButtonDemo,
   SwitchDemo,
