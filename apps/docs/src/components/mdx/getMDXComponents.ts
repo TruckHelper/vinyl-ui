@@ -39,6 +39,7 @@ import SelectorButtonDemo from '../docs/SelectorButtonDemo';
 import Swatch from '../docs/Swatch';
 import SwitchDemo from '../docs/SwitchDemo';
 import SwitchSizeDemo from '../docs/SwitchSizeDemo';
+import TableDemo from '../docs/TableDemo';
 import TabsDemo from '../docs/TabsDemo';
 import TextareaFieldDemo from '../docs/TextareaFieldDemo';
 import TextFieldDemo from '../docs/TextFieldDemo';
@@ -120,6 +121,7 @@ const baseComponents: MDXComponents = {
   SelectorButtonDemo,
   SwitchDemo,
   SwitchSizeDemo,
+  TableDemo,
   TabsDemo,
   TextareaFieldDemo,
   TextFieldDemo,

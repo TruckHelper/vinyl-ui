@@ -1,0 +1,388 @@
+---
+title: Table
+description: 행과 열로 데이터를 보여 주는 표 컴포넌트
+---
+
+헤더와 본문 모두 `TableRow`로 행을 만듭니다. 헤더에는 `TableHeaderCell`을, 본문에는 `TableCell`을 사용합니다. 표가 넓으면 가로로 스크롤됩니다.
+
+## 기본 예시
+
+<Preview>
+  <TableDemo />
+</Preview>
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@bigmobility/vinyl-ui/table';
+
+export default function TableExample() {
+  return (
+    <Table aria-label="Applications">
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell>이름</TableHeaderCell>
+          <TableHeaderCell>신청일</TableHeaderCell>
+          <TableHeaderCell>상태</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>홍길동</TableCell>
+          <TableCell>2026-11-03</TableCell>
+          <TableCell>처리 중</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>김철수</TableCell>
+          <TableCell>2026-11-01</TableCell>
+          <TableCell>접수</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## 정렬
+
+정렬할 열과 방향은 사용하는 화면에서 관리합니다. 열의 정렬 버튼을 누르면 열 이름과 다음 방향이 전달됩니다. 오름차순, 내림차순, 정렬 해제 순으로 전환됩니다.
+
+전체 데이터를 가지고 있다면 정렬한 뒤 현재 페이지에 해당하는 행을 표시합니다. 서버에서 페이지별로 조회한다면 정렬 조건을 바꿀 때 첫 페이지부터 다시 요청하고 서버가 반환한 순서대로 표시합니다.
+
+<Preview>
+  <TableDemo variant="sort" />
+</Preview>
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+import type { TableSort } from '@bigmobility/vinyl-ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@bigmobility/vinyl-ui/table';
+
+const rows = [
+  {
+    id: 1,
+    name: '홍길동',
+    date: '2026-11-03',
+    status: '처리 중',
+  },
+  {
+    id: 2,
+    name: '김철수',
+    date: '2026-11-01',
+    status: '접수',
+  },
+  {
+    id: 3,
+    name: '이영희',
+    date: '2026-11-05',
+    status: '재검토중',
+  },
+];
+
+export default function SortTable() {
+  const [sort, setSort] = useState<{ name: string; value: TableSort }>({
+    name: 'date',
+    value: 'desc',
+  });
+
+  const column = sort.name === 'name' ? 'name' : 'date';
+  const direction = sort.value === 'asc' ? 1 : -1;
+  const sortedRows = sort.value === 'none'
+    ? rows
+    : [...rows].sort((a, b) => a[column].localeCompare(b[column]) * direction);
+
+  return (
+    <Table aria-label="Applications">
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell
+            name="name"
+            sort={sort.name === 'name' ? sort.value : 'none'}
+            onChangeSort={setSort}
+          >
+            이름
+          </TableHeaderCell>
+          <TableHeaderCell
+            name="date"
+            sort={sort.name === 'date' ? sort.value : 'none'}
+            onChangeSort={setSort}
+          >
+            신청일
+          </TableHeaderCell>
+          <TableHeaderCell>상태</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {sortedRows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell>{row.name}</TableCell>
+            <TableCell>{row.date}</TableCell>
+            <TableCell>{row.status}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## 다양한 컴포넌트 조합
+
+`TableCell` 안에 텍스트, 배지, 링크, 버튼 등을 자유롭게 조합할 수 있습니다. 아래 예시에서는 배지의 기본 스타일을 사용하고, 상세 링크만 `styled(Link, …)`로 확장해 글자 크기를 조절합니다.
+
+<Preview>
+  <TableDemo variant="cell-content" />
+</Preview>
+
+```tsx
+import { Badge } from '@bigmobility/vinyl-ui/badge';
+import { Link } from '@bigmobility/vinyl-ui/link';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@bigmobility/vinyl-ui/table';
+
+import { styled } from 'styled-system/jsx';
+
+const DetailLink = styled(Link, {
+  base: { textStyle: 'button.small-normal' },
+});
+
+export default function CellContentTable() {
+  const rows = [
+    { id: 1, name: '홍길동', status: '처리 중' },
+    { id: 2, name: '김철수', status: '접수' },
+    { id: 3, name: '이영희', status: '재검토중' },
+  ];
+
+  return (
+    <Table aria-label="Applications">
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell>이름</TableHeaderCell>
+          <TableHeaderCell>상태</TableHeaderCell>
+          <TableHeaderCell>상세</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell>{row.name}</TableCell>
+            <TableCell>
+              <Badge>{row.status}</Badge>
+            </TableCell>
+            <TableCell>
+              <DetailLink href={`/requests/${row.id}`}>보기</DetailLink>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## 셀 병합
+
+`rowSpan`은 아래쪽으로, `colSpan`은 오른쪽으로 셀을 합칩니다. 병합한 셀이 차지하는 자리에는 셀을 추가하지 않습니다.
+
+아래 예시에서 ‘문구’는 연필과 공책 두 행에 걸쳐 표시되고, ‘합계’는 분류와 품목 두 열을 차지합니다.
+
+<Preview>
+  <TableDemo variant="merged-cells" />
+</Preview>
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@bigmobility/vinyl-ui/table';
+
+export default function MergedCellsTable() {
+  return (
+    <Table
+      aria-label="Item quantities"
+      columnWidthRatios={[2, 5, 3]}
+    >
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell colSpan={2}>품목 정보</TableHeaderCell>
+          <TableHeaderCell rowSpan={2}>수량</TableHeaderCell>
+        </TableRow>
+        <TableRow>
+          <TableHeaderCell>분류</TableHeaderCell>
+          <TableHeaderCell>품목</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell rowSpan={2}>문구</TableCell>
+          <TableCell>연필</TableCell>
+          <TableCell>3</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>공책</TableCell>
+          <TableCell>2</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={2}>합계</TableCell>
+          <TableCell>5</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## 열 너비 비율
+
+표의 왼쪽 열부터 순서대로 상대적인 너비를 지정합니다. `columnWidthRatios={[2, 5, 3]}`을 지정하면 번호, 이름, 상태 열이 각각 표 너비의 20%, 50%, 30%를 차지합니다.
+
+헤더를 병합해도 본문의 열을 기준으로 비율을 지정합니다. 위 셀 병합 예제에서 품목 정보는 분류(20%)와 품목(50%)을 합친 70%를 차지합니다. 열을 숨기거나 순서를 바꿀 때는 비율 배열도 함께 변경하세요.
+
+비율을 생략하거나 빈 배열을 전달하면 내용에 맞춰 열 너비가 결정됩니다. 배열에서 0 이하이거나 유한하지 않은 값은 1로 처리합니다.
+
+CSS `attr()`로 너비를 지정할 수 없는 브라우저에서는 비율을 설정해도 내용에 맞춰 열 너비가 결정됩니다.
+
+<Preview>
+  <TableDemo variant="column-width" />
+</Preview>
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@bigmobility/vinyl-ui/table';
+
+export default function ColumnWidthTable() {
+  const rows = [
+    { id: 1, name: '홍길동', status: '처리 중' },
+    { id: 2, name: '김철수', status: '접수' },
+    { id: 3, name: '이영희', status: '재검토중' },
+  ];
+
+  return (
+    <Table
+      aria-label="Applications"
+      columnWidthRatios={[2, 5, 3]}
+    >
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell>번호</TableHeaderCell>
+          <TableHeaderCell>이름</TableHeaderCell>
+          <TableHeaderCell>상태</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell>{row.id}</TableCell>
+            <TableCell>{row.name}</TableCell>
+            <TableCell>{row.status}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Props
+
+### Table
+
+`aria-label`이나 `aria-labelledby`로 표 이름을 지정합니다. `className`은 가로 스크롤을 담당하는 바깥 영역에 적용됩니다.
+
+`TableHeader`와 `TableBody`는 각각 `thead`와 `tbody`의 속성을 받습니다. `TableRow`는 `tr`의 속성을 받습니다.
+
+<PropsTable
+  type={{
+    columnWidthRatios: {
+      type: 'readonly number[]',
+      description: '왼쪽 열부터 순서대로 지정하는 상대 너비',
+    },
+  }}
+/>
+
+### TableHeaderCell
+
+헤더 셀과 본문 셀은 `colSpan`과 `rowSpan`으로 열과 행을 합칠 수 있습니다. 정렬을 사용하는 열에는 `sort`와 함께 열 이름과 변경 핸들러를 지정합니다.
+
+<PropsTable
+  type={{
+    sort: {
+      type: "'none' | 'asc' | 'desc'",
+      description: '정렬 상태 (제어). 주면 정렬 버튼이 붙음',
+    },
+  }}
+/>
+
+#### 정렬을 사용할 때 필요한 속성
+
+<PropsTable
+  type={{
+    name: {
+      required: true,
+      type: 'string',
+      description: '`onChangeSort`로 돌려받는 열 이름',
+    },
+    onChangeSort: {
+      required: true,
+      type: `({ name, value }: {
+    name: string;
+    value: TableSort;
+  }) => void`,
+      description: '정렬 버튼을 누를 때 다음 정렬 값으로 호출',
+    },
+  }}
+/>
+
+## 접근성
+
+- `table`·`thead`·`tbody`·`tr`·`th`·`td`로 렌더링되어 표 구조가 그대로 읽힙니다. 표 이름은 `aria-label`로 주거나, 화면에 제목이 있으면 `aria-labelledby`로 그 제목을 가리킵니다.
+- `TableHeaderCell`은 `scope="col"`을 가집니다.
+- 현재 정렬된 열에만 `aria-sort`가 적용되어 오름차순 또는 내림차순을 알립니다.
+- 정렬 버튼은 `button`이라 Tab으로 포커스하고 Enter나 Space로 누릅니다. 버튼의 접근성 이름은 `name` 값으로 자동 생성됩니다. 예를 들어 `name="date"`이면 `Sort by date`로 읽힙니다.
+
+## 토큰 커스터마이징
+
+Table은 아래 시맨틱 토큰을 참조합니다. ([테마](/docs/theming) 참고).
+
+| 토큰 | 미리보기 | 용도 |
+| --- | --- | --- |
+| `layout.default-line` | <Swatch token="layout.default-line" /> | 바깥 테두리, 행 구분선 |
+| `layout.table-header` | <Swatch token="layout.table-header" /> | 헤더 배경 |
+| `layout.bg-light` | <Swatch token="layout.bg-light" /> | 본문 배경 |
+| `layout.highlight-line` | <Swatch token="layout.highlight-line" /> | 정렬 버튼 포커스 링 |
+| `text.heading` | <Swatch token="text.heading" /> | 헤더 텍스트 |
+| `text.default` | <Swatch token="text.default" /> | 본문 텍스트, 현재 정렬 방향 아이콘 |
+| `text.disable` | <Swatch token="text.disable" /> | 정렬되지 않은 방향 아이콘 |
+
+이 밖에 타이포는 헤더 `body.small-normal`, 본문 `body.small-light`을 사용합니다.
