@@ -21,6 +21,7 @@ import FileUploadDemo, { SortedFileUploadDemo } from '../docs/FileUploadDemo';
 import HelpTextDemo from '../docs/HelpTextDemo';
 import HelpTextSample from '../docs/HelpTextSample';
 import NewsCardGrid from '../docs/NewsCardGrid';
+import PaginationDemo from '../docs/PaginationDemo';
 import Palette from '../docs/Palette';
 import PasswordFieldDemo from '../docs/PasswordFieldDemo';
 import Preview from '../docs/Preview';
@@ -110,6 +111,7 @@ const baseComponents: MDXComponents = {
   ScrollToTopButtonDisabledDemo,
   Section,
   Swatch,
+  PaginationDemo,
   Palette,
   PasswordFieldDemo,
   SelectDemo,
