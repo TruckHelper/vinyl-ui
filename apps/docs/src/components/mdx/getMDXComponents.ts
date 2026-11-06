@@ -29,6 +29,7 @@ import Swatch from '../docs/Swatch';
 import SwitchDemo from '../docs/SwitchDemo';
 import SwitchSizeDemo from '../docs/SwitchSizeDemo';
 import TabsDemo from '../docs/TabsDemo';
+import TextareaFieldDemo from '../docs/TextareaFieldDemo';
 import TextFieldDemo from '../docs/TextFieldDemo';
 import ToastCustomDemo from '../docs/ToastCustomDemo';
 import ToastDemo from '../docs/ToastDemo';
@@ -95,6 +96,7 @@ const baseComponents: MDXComponents = {
   SwitchDemo,
   SwitchSizeDemo,
   TabsDemo,
+  TextareaFieldDemo,
   TextFieldDemo,
   ToastDemo,
   ToastCustomDemo,
