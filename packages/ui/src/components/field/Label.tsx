@@ -44,7 +44,7 @@ export function Label({
   const field = useFieldContext();
 
   const resolvedFor = htmlFor ?? field?.inputId;
-  const resolvedRequired = required ?? field?.required ?? false;
+  const resolvedRequired = required ?? (field?.kind === 'field' && field.required);
 
   return (
     <Container

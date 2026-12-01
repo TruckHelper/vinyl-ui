@@ -33,9 +33,9 @@ export type ErrorMessageProps = Omit<ComponentProps<'div'>, 'children'> & {
 };
 
 export function ErrorMessage({ id, className, children, ...props }: ErrorMessageProps) {
-  const field = useFieldContext();
+  const owner = useFieldContext();
 
-  if (field && !field.hasError) {
+  if (owner && !owner.hasError) {
     return null;
   }
 
@@ -43,7 +43,7 @@ export function ErrorMessage({ id, className, children, ...props }: ErrorMessage
     return null;
   }
 
-  const resolvedId = id ? createErrorId(id) : field?.errorId;
+  const resolvedId = id ? createErrorId(id) : owner?.errorId;
 
   return (
     <Container

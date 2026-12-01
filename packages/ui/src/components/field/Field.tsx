@@ -39,7 +39,7 @@ export function Field({
   const inputId = id ?? generatedId;
   const errorId = createErrorId(inputId);
 
-  const contextValue = { inputId, errorId, required, hasError, disabled };
+  const contextValue = { kind: 'field' as const, inputId, errorId, required, hasError, disabled };
 
   return (
     <FieldContextProvider value={contextValue}>
