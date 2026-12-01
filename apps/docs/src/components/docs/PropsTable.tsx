@@ -2,6 +2,7 @@ import { styled } from 'styled-system/jsx';
 
 export type PropDef = {
   type: string;
+  required?: boolean;
   default?: string;
   description?: string;
 };
@@ -69,6 +70,7 @@ export default function PropsTable({ type }: { type: Record<string, PropDef> }) 
       <tr>
         <Th>Prop</Th>
         <Th>Type</Th>
+        <Th>Required</Th>
         <Th>Default</Th>
         <Th>Description</Th>
       </tr>
@@ -82,6 +84,7 @@ export default function PropsTable({ type }: { type: Record<string, PropDef> }) 
           <Td>
             <Code>{def.type}</Code>
           </Td>
+          <Td>{def.required ? 'Yes' : 'No'}</Td>
           <Td>{def.default ? <Code>{def.default}</Code> : '—'}</Td>
           <Td>{def.description ?? ''}</Td>
         </tr>

@@ -251,23 +251,27 @@ export default function useForm({ initial }: { initial?: Record<string, any> } =
 <PropsTable
   type={{
     items: {
+      required: true,
       type: 'SelectItemData[]',
       description: '옵션 목록 ({ label, value, disabled?, group? })',
     },
     name: {
+      required: true,
       type: 'string',
-      description: '폼 필드 이름 (필수)',
+      description: '폼 필드 이름',
     },
     value: {
+      required: true,
       type: 'string[]',
       description: '선택된 값 (제어, 단일 선택도 배열)',
     },
     onChangeValue: {
+      required: true,
       type: `({ name, value }: {
     name: string;
     value: string[];
   }) => void`,
-      description: '값 변경 콜백 (필수)',
+      description: '값 변경 콜백',
     },
     multiple: {
       type: 'boolean',
@@ -315,8 +319,9 @@ export default function useForm({ initial }: { initial?: Record<string, any> } =
 <PropsTable
   type={{
     item: {
+      required: true,
       type: 'SelectItemData',
-      description: '해당 옵션 데이터 (필수)',
+      description: '해당 옵션 데이터',
     },
   }}
 />

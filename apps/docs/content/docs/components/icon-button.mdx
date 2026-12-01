@@ -72,12 +72,14 @@ export default function DisabledIconButton() {
 <PropsTable
   type={{
     icon: {
+      required: true,
       type: 'IconName',
-      description: '표시할 아이콘 이름, lucide (필수)',
+      description: '표시할 아이콘 이름, lucide',
     },
     'aria-label': {
+      required: true,
       type: 'string',
-      description: '스크린 리더가 읽는 버튼 이름 (필수)',
+      description: '스크린 리더가 읽는 버튼 이름',
     },
   }}
 />

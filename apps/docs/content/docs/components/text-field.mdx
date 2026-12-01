@@ -108,12 +108,14 @@ export default function TextFieldExample() {
 <PropsTable
   type={{
     name: {
+      required: true,
       type: 'string',
-      description: '필드 이름 (필수). id 생성(`input-{name}`)·onChangeField 키로 사용',
+      description: '필드 이름. id 생성(`input-{name}`)·onChangeField 키로 사용',
     },
     value: {
+      required: true,
       type: 'string',
-      description: '입력 값 (필수, 제어)',
+      description: '입력 값 (제어)',
     },
     label: {
       type: 'string',
@@ -147,8 +149,9 @@ export default function TextFieldExample() {
       description: '내부 input(HTMLInputElement) 요소 ref',
     },
     onChangeField: {
+      required: true,
       type: '(payload: { name: string; value: string; }) => void',
-      description: '값 변경 콜백 (필수)',
+      description: '값 변경 콜백',
     }
   }}
 />
