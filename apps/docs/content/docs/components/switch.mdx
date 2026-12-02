@@ -141,19 +141,22 @@ const TallSwitchControl = styled(SwitchControl, {
 <PropsTable
   type={{
     name: {
+      required: true,
       type: 'string',
-      description: '폼 필드 이름 (필수)',
+      description: '폼 필드 이름',
     },
     checked: {
+      required: true,
       type: 'boolean',
-      description: '켜짐 여부 (제어, 필수)',
+      description: '켜짐 여부 (제어)',
     },
     onChangeChecked: {
+      required: true,
       type: `({ name, value }: {
     name: string;
     value: boolean;
   }) => void`,
-      description: '켜짐 여부가 바뀔 때 호출 (필수)',
+      description: '켜짐 여부가 바뀔 때 호출',
     },
     disabled: {
       type: 'boolean',

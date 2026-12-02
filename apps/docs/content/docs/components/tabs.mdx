@@ -108,12 +108,14 @@ export default function TabsExample() {
 <PropsTable
   type={{
     value: {
+      required: true,
       type: 'string',
-      description: '선택된 탭의 값 (제어, 필수)',
+      description: '선택된 탭의 값 (제어)',
     },
     onChangeValue: {
+      required: true,
       type: '({ value }: { value: string }) => void',
-      description: '선택된 탭이 바뀔 때 호출 (필수)',
+      description: '선택된 탭이 바뀔 때 호출',
     },
     children: {
       type: 'ReactNode',
@@ -133,7 +135,7 @@ export default function TabsExample() {
     },
     'aria-label': {
       type: 'string',
-      description: '탭 목록 이름 (필수 권장)',
+      description: '탭 목록 이름 (접근성을 위해 권장)',
     },
     children: {
       type: 'ReactNode',
@@ -147,8 +149,9 @@ export default function TabsExample() {
 <PropsTable
   type={{
     value: {
+      required: true,
       type: 'string',
-      description: '탭의 값. 같은 값의 TabPanel와 연결됨 (필수)',
+      description: '탭의 값. 같은 값의 TabPanel와 연결됨',
     },
     disabled: {
       type: 'boolean',
@@ -167,8 +170,9 @@ export default function TabsExample() {
 <PropsTable
   type={{
     value: {
+      required: true,
       type: 'string',
-      description: '연결할 탭의 값 (필수)',
+      description: '연결할 탭의 값',
     },
     children: {
       type: 'ReactNode',

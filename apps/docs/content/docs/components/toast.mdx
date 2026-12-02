@@ -120,8 +120,9 @@ const NarrowToastContent = styled(ToastContent, {
 <PropsTable
   type={{
     open: {
+      required: true,
       type: 'boolean',
-      description: '표시 여부 (제어, 필수)',
+      description: '표시 여부 (제어)',
     },
     duration: {
       type: 'number',
@@ -139,12 +140,14 @@ const NarrowToastContent = styled(ToastContent, {
       description: '가로 정렬',
     },
     onClose: {
+      required: true,
       type: '() => void',
-      description: '토스트가 닫힐 때 호출 (필수)',
+      description: '토스트가 닫힐 때 호출',
     },
     children: {
+      required: true,
       type: 'ReactNode',
-      description: '토스트 내용 (필수)',
+      description: '토스트 내용',
     },
   }}
 />

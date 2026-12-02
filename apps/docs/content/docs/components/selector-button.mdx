@@ -134,19 +134,22 @@ const [value, setValue] = useState<string[]>([]);
 <PropsTable
   type={{
     name: {
+      required: true,
       type: 'string',
-      description: '`onChangeValue`로 돌려받는 이름. 네이티브 폼 제출에는 포함되지 않음 (필수)',
+      description: '`onChangeValue`로 돌려받는 이름. 네이티브 폼 제출에는 포함되지 않음',
     },
     value: {
+      required: true,
       type: 'string[]',
-      description: '선택된 값의 배열 (제어, 필수)',
+      description: '선택된 값의 배열 (제어)',
     },
     onChangeValue: {
+      required: true,
       type: `({ name, value }: {
     name: string;
     value: string[];
   }) => void`,
-      description: '선택이 바뀔 때 호출 (필수)',
+      description: '선택이 바뀔 때 호출',
     },
     multiple: {
       type: 'boolean',
@@ -165,7 +168,7 @@ const [value, setValue] = useState<string[]>([]);
     },
     'aria-label': {
       type: 'string',
-      description: '그룹 이름 (필수 권장)',
+      description: '그룹 이름 (접근성을 위해 권장)',
     },
     children: {
       type: 'ReactNode',
@@ -179,8 +182,9 @@ const [value, setValue] = useState<string[]>([]);
 <PropsTable
   type={{
     value: {
+      required: true,
       type: 'string',
-      description: '버튼의 값 (필수)',
+      description: '버튼의 값',
     },
     disabled: {
       type: 'boolean',
