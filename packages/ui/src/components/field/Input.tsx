@@ -64,7 +64,8 @@ export function Input({
   const resolvedHasError = hasError ?? field?.hasError ?? false;
   const resolvedDisabled = disabled ?? field?.disabled ?? false;
   const resolvedRequired = required ?? field?.required ?? false;
-  const describedBy = resolvedHasError && resolvedId ? createErrorId(resolvedId) : undefined;
+  const errorId = field?.kind === 'group' ? field.errorId : resolvedId && createErrorId(resolvedId);
+  const describedBy = resolvedHasError && errorId ? errorId : undefined;
 
   return (
     <StyledInput

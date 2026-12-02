@@ -3,7 +3,8 @@
 import { createContext, useContext } from 'react';
 
 export type FieldContextValue = {
-  inputId: string;
+  kind: 'field' | 'group';
+  inputId?: string;
   errorId: string;
   required: boolean;
   hasError: boolean;
