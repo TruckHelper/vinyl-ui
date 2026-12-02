@@ -4,9 +4,7 @@ import type { ComponentProps } from 'react';
 
 import { styled } from 'styled-system/jsx/factory';
 
-import { createErrorId } from './utils';
-
-import { useFieldContext } from './FieldContext';
+import { useFieldControlProps } from './useFieldControlProps';
 
 const StyledInput = styled('input', {
   base: {
@@ -58,26 +56,14 @@ export function Input({
   ref,
   ...props
 }: InputProps) {
-  const field = useFieldContext();
-
-  const resolvedId = id ?? field?.inputId;
-  const resolvedHasError = hasError ?? field?.hasError ?? false;
-  const resolvedDisabled = disabled ?? field?.disabled ?? false;
-  const resolvedRequired = required ?? field?.required ?? false;
-  const errorId = field?.kind === 'group' ? field.errorId : resolvedId && createErrorId(resolvedId);
-  const describedBy = resolvedHasError && errorId ? errorId : undefined;
+  const controlProps = useFieldControlProps({ id, hasError, disabled, required });
 
   return (
     <StyledInput
       ref={ref}
       className={className}
       type={type}
-      id={resolvedId}
-      hasError={resolvedHasError}
-      disabled={resolvedDisabled}
-      required={resolvedRequired}
-      aria-invalid={resolvedHasError || undefined}
-      aria-describedby={describedBy}
+      {...controlProps}
       {...props}
     />
   );
