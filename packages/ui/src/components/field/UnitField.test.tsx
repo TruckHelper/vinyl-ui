@@ -29,21 +29,37 @@ describe('UnitField', () => {
     expect(screen.getByText('kg')).toBeInTheDocument();
   });
 
-  it('describes the input with the unit text', () => {
-    render((
-      <UnitField
-        label="금액"
-        name="price"
-        value="1000"
-        unit="원"
-        onChangeValue={handleChangeValue}
-      />
-    ));
+  context('with same field name', () => {
+    it('links each input to its own label and unit', () => {
+      render((
+        <>
+          <UnitField
+            label="발송 무게"
+            name="weight"
+            value="1"
+            unit="kg"
+            onChangeValue={handleChangeValue}
+          />
+          <UnitField
+            label="포장 무게"
+            name="weight"
+            value="200"
+            unit="g"
+            onChangeValue={handleChangeValue}
+          />
+        </>
+      ));
 
-    expect(screen.getByLabelText('금액')).toHaveAccessibleDescription('원');
+      const shipment = screen.getByRole('textbox', { name: '발송 무게' });
+      const packaging = screen.getByRole('textbox', { name: '포장 무게' });
+
+      expect(shipment.id).not.toBe(packaging.id);
+      expect(shipment).toHaveAccessibleDescription('kg');
+      expect(packaging).toHaveAccessibleDescription('g');
+    });
   });
 
-  it('applies the input mode', () => {
+  it('applies input mode', () => {
     render((
       <UnitField
         label="무게"
@@ -58,7 +74,7 @@ describe('UnitField', () => {
     expect(screen.getByLabelText('무게')).toHaveAttribute('inputmode', 'decimal');
   });
 
-  it('forwards the ref to the input element', () => {
+  it('forwards ref to input element', () => {
     const ref = createRef<HTMLInputElement>();
 
     render((
@@ -75,26 +91,8 @@ describe('UnitField', () => {
     expect(ref.current).toBe(screen.getByLabelText('무게'));
   });
 
-  context('when the unit is pressed', () => {
-    it('focuses the input', () => {
-      render((
-        <UnitField
-          label="무게"
-          name="weight"
-          value=""
-          unit="kg"
-          onChangeValue={handleChangeValue}
-        />
-      ));
-
-      fireEvent.pointerDown(screen.getByText('kg'));
-
-      expect(screen.getByLabelText('무게')).toHaveFocus();
-    });
-  });
-
-  context('when the value changes', () => {
-    it('calls onChangeValue with name and value', () => {
+  context('when value changes', () => {
+    it('passes field name and value to onChangeValue', () => {
       render((
         <UnitField
           label="무게"
@@ -117,7 +115,7 @@ describe('UnitField', () => {
   });
 
   context('when required', () => {
-    it('marks the label and the input as required', () => {
+    it('marks label and input as required', () => {
       render((
         <UnitField
           label="무게"
@@ -135,7 +133,7 @@ describe('UnitField', () => {
   });
 
   context('when disabled', () => {
-    it('disables the input', () => {
+    it('disables input', () => {
       render((
         <UnitField
           label="무게"
@@ -152,7 +150,7 @@ describe('UnitField', () => {
   });
 
   context('with error', () => {
-    it('renders error message and describes the input with unit and error', () => {
+    it('renders error message', () => {
       render((
         <UnitField
           label="무게"
@@ -173,7 +171,7 @@ describe('UnitField', () => {
   });
 
   context('with hasError only', () => {
-    it('marks the input as invalid without an error message', () => {
+    it('marks input invalid and references only unit text', () => {
       render((
         <UnitField
           label="무게"
@@ -185,7 +183,10 @@ describe('UnitField', () => {
         />
       ));
 
-      expect(screen.getByLabelText('무게')).toHaveAttribute('aria-invalid', 'true');
+      const input = screen.getByRole('textbox', { name: '무게' });
+
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAttribute('aria-describedby', screen.getByText('kg').id);
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
   });

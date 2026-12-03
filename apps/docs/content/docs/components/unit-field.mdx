@@ -133,15 +133,18 @@ export default function UnitFieldExample() {
   type={{
     name: {
       type: 'string',
-      description: '필드 이름 (필수). id 생성(`input-{name}`)·onChangeValue 키로 사용',
+      required: true,
+      description: '폼 제출과 onChangeValue에 사용하는 필드 이름',
     },
     value: {
       type: 'string',
-      description: '입력 값 (필수, 제어)',
+      required: true,
+      description: '제어된 입력 값',
     },
     unit: {
       type: 'string',
-      description: '입력 오른쪽에 표시할 단위 텍스트 (필수)',
+      required: true,
+      description: '입력 오른쪽에 표시할 단위 텍스트',
     },
     label: {
       type: 'string',
@@ -181,17 +184,18 @@ export default function UnitFieldExample() {
     },
     onChangeValue: {
       type: '(payload: { name: string; value: string; }) => void',
-      description: '값 변경 콜백 (필수)',
+      required: true,
+      description: '값이 바뀔 때 호출',
     }
   }}
 />
 
 ## 접근성
 
-- 라벨은 `htmlFor`로 입력과 연결됩니다.
+- 라벨은 `htmlFor`로 각 입력의 고유 ID에 연결됩니다.
 - 단위 텍스트는 `aria-describedby`로 입력의 설명이 됩니다. 스크린 리더가 라벨 다음에 단위를 읽습니다.
 - 단위나 칸 여백을 눌러도 입력에 포커스가 갑니다.
-- `hasError`나 `errorMessage`가 있으면 입력에 `aria-invalid`가 지정되고, 에러 메시지도 설명에 더해집니다. 메시지는 `role="alert"`로 알립니다.
+- `hasError`나 `errorMessage`로 오류를 표시하면 입력에 `aria-invalid`가 설정됩니다. `errorMessage`가 있을 때만 입력의 설명에 오류 메시지가 추가되고, 메시지는 `role="alert"`로 안내됩니다.
 - `required`이면 입력에 `required` 속성이 지정되고 라벨 옆에 필수 표시가 나타납니다.
 
 ## 토큰 커스터마이징

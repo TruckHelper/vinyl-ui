@@ -1,7 +1,7 @@
 'use client';
 
 import type { ChangeEvent, PointerEvent, Ref } from 'react';
-import { useRef } from 'react';
+import { useId } from 'react';
 
 import { styled } from 'styled-system/jsx/factory';
 
@@ -125,33 +125,19 @@ export function UnitField({
   onChangeValue,
   ref,
 }: UnitFieldProps) {
-  const id = `input-${name}`;
+  const id = useId();
   const unitId = `${id}-unit`;
   const isInvalid = hasError || !!errorMessage;
-  const describedBy = isInvalid ? `${unitId} ${createErrorId(id)}` : unitId;
-
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const setInputRef = (node: HTMLInputElement | null) => {
-    inputRef.current = node;
-
-    if (typeof ref === 'function') {
-      ref(node);
-      return;
-    }
-
-    if (ref) {
-      ref.current = node;
-    }
-  };
+  const describedBy = errorMessage ? `${unitId} ${createErrorId(id)}` : unitId;
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (disabled || event.target === inputRef.current) {
+    const input = event.currentTarget.querySelector('input');
+    if (disabled || event.target === input) {
       return;
     }
 
     event.preventDefault();
-    inputRef.current?.focus();
+    input?.focus();
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -180,7 +166,7 @@ export function UnitField({
         onPointerDown={handlePointerDown}
       >
         <StyledInput
-          ref={setInputRef}
+          ref={ref}
           id={id}
           type="text"
           inputMode={inputMode}
