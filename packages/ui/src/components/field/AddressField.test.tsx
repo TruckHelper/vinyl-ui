@@ -144,8 +144,8 @@ describe('AddressField', () => {
     });
   });
 
-  context('with custom detail label', () => {
-    it('forwards ref to labelled detail input', () => {
+  context('with a ref', () => {
+    it('forwards the ref to the detail input', () => {
       const ref = createRef<HTMLInputElement>();
       render((
         <AddressField
@@ -154,13 +154,12 @@ describe('AddressField', () => {
           value={emptyValue}
           buttonLabel="주소 검색"
           ref={ref}
-          detailLabel="나머지 주소"
           onChangeValue={handleChangeValue}
           onClickButton={handleClickButton}
         />
       ));
 
-      expect(ref.current).toBe(screen.getByRole('textbox', { name: '나머지 주소' }));
+      expect(ref.current).toBe(screen.getByRole('textbox', { name: 'Address detail' }));
     });
   });
 
@@ -192,7 +191,6 @@ describe('AddressField', () => {
             label="청구지"
             value={emptyValue}
             buttonLabel="주소 검색"
-            detailLabel="청구지 상세"
             errorMessage="청구지를 확인하세요"
             onChangeValue={handleChangeValue}
             onClickButton={handleClickButton}
@@ -202,7 +200,6 @@ describe('AddressField', () => {
             label="배송지"
             value={emptyValue}
             buttonLabel="주소 검색"
-            detailLabel="배송지 상세"
             errorMessage="배송지를 확인하세요"
             onChangeValue={handleChangeValue}
             onClickButton={handleClickButton}
@@ -216,9 +213,9 @@ describe('AddressField', () => {
       inputs.forEach((input) => expect(input).toHaveAttribute('aria-invalid', 'true'));
 
       expect(screen.getByRole('textbox', { name: '청구지' })).toHaveAccessibleDescription('청구지를 확인하세요');
-      expect(screen.getByRole('textbox', { name: '청구지 상세' })).toHaveAccessibleDescription('청구지를 확인하세요');
+      expect(screen.getByRole('textbox', { name: 'Address detail', description: '청구지를 확인하세요' })).toBeInTheDocument();
       expect(screen.getByRole('textbox', { name: '배송지' })).toHaveAccessibleDescription('배송지를 확인하세요');
-      expect(screen.getByRole('textbox', { name: '배송지 상세' })).toHaveAccessibleDescription('배송지를 확인하세요');
+      expect(screen.getByRole('textbox', { name: 'Address detail', description: '배송지를 확인하세요' })).toBeInTheDocument();
     });
   });
 

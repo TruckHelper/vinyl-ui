@@ -64,7 +64,6 @@ export type AddressFieldProps = {
   label?: string;
   addressPlaceholder?: string;
   detailPlaceholder?: string;
-  detailLabel?: string;
   required?: boolean;
   hasError?: boolean;
   errorMessage?: string;
@@ -91,7 +90,6 @@ export function AddressField({
   label,
   addressPlaceholder,
   detailPlaceholder,
-  detailLabel = 'Address detail',
   required = false,
   hasError = false,
   errorMessage,
@@ -150,7 +148,7 @@ export function AddressField({
         placeholder={detailPlaceholder}
         required={false}
         autoComplete="address-line2"
-        aria-label={detailLabel}
+        aria-label="Address detail"
         aria-describedby={describedBy}
         onChange={handleChangeDetail}
       />

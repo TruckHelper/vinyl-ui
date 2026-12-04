@@ -206,11 +206,6 @@ const [value, setValue] = useState<AddressValue>({
       type: 'string',
       description: '상세 주소 입력창 플레이스홀더',
     },
-    detailLabel: {
-      type: 'string',
-      default: "'Address detail'",
-      description: '상세 주소 입력창의 접근성 이름',
-    },
     required: {
       type: 'boolean',
       default: 'false',
@@ -239,7 +234,7 @@ const [value, setValue] = useState<AddressValue>({
 
 ## 접근성
 
-- 라벨은 기본 주소 입력창과 연결됩니다. 라벨을 생략하면 기본 주소 입력의 접근성 이름은 `Address`입니다. 상세 주소 입력창의 이름은 `detailLabel`(기본 `Address detail`)입니다.
+- 라벨은 기본 주소 입력창과 연결됩니다. 라벨을 생략하면 기본 주소 입력의 접근성 이름은 `Address`입니다. 상세 주소 입력창의 이름은 `Address detail`입니다.
 - 기본 주소 입력창은 `readOnly`라서 직접 입력할 수 없지만 포커스와 읽기는 됩니다.
 - 오류 상태에서는 두 입력창에 `aria-invalid`가 설정됩니다. `errorMessage`가 있을 때만 두 입력창의 `aria-describedby`가 같은 오류 메시지를 가리킵니다.
 - 컴포넌트는 포커스를 옮기지 않습니다. 검색 결과를 넣은 뒤 `ref`로 상세 주소 칸에 포커스를 옮겨 주세요(기본 예시 참고). 검색 창이 닫힌 뒤 포커스가 사라지지 않고 이어서 입력할 수 있습니다.
