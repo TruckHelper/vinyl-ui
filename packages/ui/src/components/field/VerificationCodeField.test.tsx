@@ -12,8 +12,49 @@ describe('VerificationCodeField', () => {
     jest.clearAllMocks();
   });
 
+  it('listens for value change event', () => {
+    render((
+      <VerificationCodeField
+        name="code"
+        label="인증번호"
+        value=""
+        buttonLabel="재전송"
+        onChangeValue={handleChangeValue}
+        onClickButton={handleClickButton}
+      />
+    ));
+
+    fireEvent.change(screen.getByRole('textbox', { name: '인증번호' }), {
+      target: { value: '123456' },
+    });
+
+    expect(handleChangeValue).toHaveBeenCalledWith({ name: 'code', value: '123456' });
+  });
+
+  it('listens for button click event', () => {
+    const handleSubmit = jest.fn();
+
+    render((
+      <form onSubmit={handleSubmit}>
+        <VerificationCodeField
+          name="code"
+          label="인증번호"
+          value=""
+          buttonLabel="재전송"
+          onChangeValue={handleChangeValue}
+          onClickButton={handleClickButton}
+        />
+      </form>
+    ));
+
+    fireEvent.click(screen.getByRole('button', { name: '재전송' }));
+
+    expect(handleClickButton).toHaveBeenCalledTimes(1);
+    expect(handleSubmit).not.toHaveBeenCalled();
+  });
+
   context('without timer or error', () => {
-    it('renders numeric code input and focusable action button', () => {
+    it('renders numeric code input and action button', () => {
       render((
         <VerificationCodeField
           name="code"
@@ -37,54 +78,8 @@ describe('VerificationCodeField', () => {
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
       expect(screen.queryByRole('timer')).not.toBeInTheDocument();
       expect(input.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(button).toBeEnabled();
       expect(button.tabIndex).toBe(0);
-      button.focus();
-      expect(button).toHaveFocus();
-    });
-  });
-
-  context('when value changes', () => {
-    it('passes field name and code to onChangeValue', () => {
-      render((
-        <VerificationCodeField
-          name="code"
-          label="인증번호"
-          value=""
-          buttonLabel="재전송"
-          onChangeValue={handleChangeValue}
-          onClickButton={handleClickButton}
-        />
-      ));
-
-      fireEvent.change(screen.getByRole('textbox', { name: '인증번호' }), {
-        target: { value: '123456' },
-      });
-
-      expect(handleChangeValue).toHaveBeenCalledWith({ name: 'code', value: '123456' });
-    });
-  });
-
-  context('when resend button is pressed', () => {
-    it('calls onClickButton and prevents form submission', () => {
-      const handleSubmit = jest.fn((event: { preventDefault: () => void }) => event.preventDefault());
-
-      render((
-        <form onSubmit={handleSubmit}>
-          <VerificationCodeField
-            name="code"
-            label="인증번호"
-            value=""
-            buttonLabel="재전송"
-            onChangeValue={handleChangeValue}
-            onClickButton={handleClickButton}
-          />
-        </form>
-      ));
-
-      fireEvent.click(screen.getByRole('button', { name: '재전송' }));
-
-      expect(handleClickButton).toHaveBeenCalledTimes(1);
-      expect(handleSubmit).not.toHaveBeenCalled();
     });
   });
 
@@ -103,7 +98,8 @@ describe('VerificationCodeField', () => {
       ));
 
       expect(screen.getByRole('timer')).toHaveTextContent('남은 시간 02:59');
-      expect(screen.getByRole('textbox', { name: '인증번호' })).toHaveAccessibleDescription('남은 시간 02:59');
+      expect(screen.getByRole('textbox', { name: '인증번호' }))
+        .toHaveAccessibleDescription('남은 시간 02:59');
     });
   });
 
@@ -168,7 +164,7 @@ describe('VerificationCodeField', () => {
   });
 
   context('when input is disabled', () => {
-    it('keeps resend button enabled', () => {
+    it('keeps button enabled', () => {
       render((
         <VerificationCodeField
           name="code"
@@ -186,7 +182,7 @@ describe('VerificationCodeField', () => {
     });
   });
 
-  context('when resend button is disabled', () => {
+  context('when button is disabled', () => {
     it('keeps input enabled', () => {
       render((
         <VerificationCodeField
