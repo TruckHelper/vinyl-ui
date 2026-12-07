@@ -11,3 +11,4 @@ export * from './components/field/TextareaField';
 export * from './components/field/PasswordField';
 export * from './components/field/UnitField';
 export * from './components/field/VerificationCodeField';
+export * from './components/field/AddressField';
