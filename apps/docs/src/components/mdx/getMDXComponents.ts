@@ -10,6 +10,7 @@ import CheckboxDemo from '../docs/CheckboxDemo';
 import CodeBlock from '../docs/CodeBlock';
 import EmptyStateDemo from '../docs/EmptyStateDemo';
 import FieldGroupDemo from '../docs/FieldGroupDemo';
+import FileUploadDemo, { SortedFileUploadDemo } from '../docs/FileUploadDemo';
 import HelpTextDemo from '../docs/HelpTextDemo';
 import HelpTextSample from '../docs/HelpTextSample';
 import NewsCardGrid from '../docs/NewsCardGrid';
@@ -80,6 +81,8 @@ const baseComponents: MDXComponents = {
   AgreementItemDemo,
   EmptyStateDemo,
   FieldGroupDemo,
+  FileUploadDemo,
+  SortedFileUploadDemo,
   ResultStateDemo,
   HelpTextDemo,
   HelpTextSample,

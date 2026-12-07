@@ -70,6 +70,11 @@
       "import": "./dist/field.js",
       "default": "./dist/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "import": "./dist/file-upload.js",
+      "default": "./dist/file-upload.js"
+    },
     "./floating-action-button": {
       "types": "./dist/floating-action-button.d.ts",
       "import": "./dist/floating-action-button.js",

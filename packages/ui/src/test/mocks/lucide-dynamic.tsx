@@ -20,9 +20,12 @@ export const dynamicIconImports = {
   'chevrons-right': () => Promise.resolve({}),
   eye: () => Promise.resolve({}),
   'eye-off': () => Promise.resolve({}),
+  file: () => Promise.resolve({}),
   'file-x': () => Promise.resolve({}),
   info: () => Promise.resolve({}),
   minus: () => Promise.resolve({}),
+  paperclip: () => Promise.resolve({}),
+  upload: () => Promise.resolve({}),
   user: () => Promise.resolve({}),
   x: () => Promise.resolve({}),
 };
