@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 
 import AgreementItemDemo from '../docs/AgreementItemDemo';
+import AddressFieldDemo from '../docs/AddressFieldDemo';
 import Badge from '../docs/Badge';
 import BadgeDemo from '../docs/BadgeDemo';
 import BadgeSample from '../docs/BadgeSample';
@@ -76,6 +77,7 @@ const baseComponents: MDXComponents = {
   PropsTable,
   ProcessDemo,
   Callout,
+  AddressFieldDemo,
   CaptionDemo,
   CheckboxDemo,
   AgreementItemDemo,
