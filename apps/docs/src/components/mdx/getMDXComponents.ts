@@ -9,6 +9,7 @@ import Callout from '../docs/Callout';
 import CaptionDemo from '../docs/CaptionDemo';
 import CheckboxDemo from '../docs/CheckboxDemo';
 import CodeBlock from '../docs/CodeBlock';
+import ComboboxDemo from '../docs/ComboboxDemo';
 import EmptyStateDemo from '../docs/EmptyStateDemo';
 import FieldGroupDemo from '../docs/FieldGroupDemo';
 import FileUploadDemo, { SortedFileUploadDemo } from '../docs/FileUploadDemo';
@@ -81,6 +82,7 @@ const baseComponents: MDXComponents = {
   CaptionDemo,
   CheckboxDemo,
   AgreementItemDemo,
+  ComboboxDemo,
   EmptyStateDemo,
   FieldGroupDemo,
   FileUploadDemo,
