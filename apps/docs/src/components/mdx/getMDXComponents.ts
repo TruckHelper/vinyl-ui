@@ -5,6 +5,8 @@ import AddressFieldDemo from '../docs/AddressFieldDemo';
 import Badge from '../docs/Badge';
 import BadgeDemo from '../docs/BadgeDemo';
 import BadgeSample from '../docs/BadgeSample';
+import CalendarDemo from '../docs/CalendarDemo';
+import CalendarRangeDemo from '../docs/CalendarRangeDemo';
 import Callout from '../docs/Callout';
 import CaptionDemo from '../docs/CaptionDemo';
 import CheckboxDemo from '../docs/CheckboxDemo';
@@ -77,6 +79,8 @@ const baseComponents: MDXComponents = {
   Preview,
   PropsTable,
   ProcessDemo,
+  CalendarDemo,
+  CalendarRangeDemo,
   Callout,
   AddressFieldDemo,
   CaptionDemo,

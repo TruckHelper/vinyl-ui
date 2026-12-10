@@ -50,6 +50,11 @@
       "import": "./dist/button.js",
       "default": "./dist/button.js"
     },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "import": "./dist/calendar.js",
+      "default": "./dist/calendar.js"
+    },
     "./caption": {
       "types": "./dist/caption.d.ts",
       "import": "./dist/caption.js",
