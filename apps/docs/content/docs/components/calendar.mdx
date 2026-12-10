@@ -1,0 +1,266 @@
+---
+title: Calendar
+description: 페이지 안에서 날짜나 기간을 선택하고 헤더와 날짜 셀을 조합하는 달력
+---
+
+
+`Calendar`는 입력칸 없이 페이지에 달력을 표시합니다. `value`에는 `YYYY-MM-DD` 문자열을 전달하고, 날짜를 고르면 `onChangeValue`가 새 문자열을 받습니다.
+
+## 기본 예시
+
+<Preview>
+  <CalendarDemo />
+</Preview>
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+import { Calendar } from '@bigmobility/vinyl-ui/calendar';
+
+export default function CalendarExample() {
+  const [value, setValue] = useState('2026-11-06');
+
+  return (
+    <Calendar
+      value={value}
+      onChangeValue={setValue}
+    />
+  );
+}
+```
+
+## 기간 선택
+
+기간을 고르려면 `selectionMode="range"`를 사용합니다. 시작일과 종료일 순서로 값이 바뀌며, 끝 날짜를 고르기 전에는 두 번째 값이 빈 문자열입니다.
+
+<Preview>
+  <CalendarRangeDemo />
+</Preview>
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+import { Calendar } from '@bigmobility/vinyl-ui/calendar';
+
+export default function RangeCalendarExample() {
+  const [period, setPeriod] = useState<[string, string]>(['', '']);
+
+  return (
+    <Calendar
+      selectionMode="range"
+      value={period}
+      onChangeValue={setPeriod}
+    />
+  );
+}
+```
+
+## 달력 헤더와 날짜 커스텀
+
+기본 `CalendarHeader`는 이전 버튼, 보기 전환 버튼, 다음 버튼 순서로 표시합니다. 배치를 바꾸려면 `CalendarPrevTrigger`, `CalendarViewTrigger`, `CalendarNextTrigger`를 원하는 순서로 넣습니다. 각 버튼의 내용은 `children`으로 바꿀 수 있습니다.
+
+아래 예시에서는 보기 전환 버튼을 왼쪽에 두고 이전·다음 버튼을 오른쪽에 묶습니다. 예약이 있는 날짜의 숫자 아래에 예약 건수를 표시하고, 선택한 날짜의 예약 건수를 달력 아래에 보여 줍니다.
+
+<Preview>
+  <CalendarDemo showReservations />
+</Preview>
+
+```tsx
+'use client';
+
+import { useId, useState } from 'react';
+
+import {
+  Calendar,
+  CalendarDayCell,
+  CalendarDayGrid,
+  CalendarHeader,
+  CalendarMonthGrid,
+  CalendarNextTrigger,
+  CalendarPrevTrigger,
+  CalendarView,
+  CalendarViewTrigger,
+  CalendarWeekRow,
+  CalendarYearGrid,
+  useCalendarWeeks,
+} from '@bigmobility/vinyl-ui/calendar';
+
+import { styled } from 'styled-system/jsx';
+
+const DayContent = styled('span', {
+  base: {
+    display: 'grid',
+    height: '100%',
+    gridTemplateRows: 'repeat(2, 1fr)',
+    placeItems: 'center',
+    whiteSpace: 'nowrap',
+  },
+});
+
+const Count = styled('span', {
+  base: { textStyle: 'body.xsmall-light' },
+});
+
+const ScreenReaderText = styled('span', {
+  base: { srOnly: true },
+});
+
+const reservationLabels: Readonly<Record<string, string>> = {
+  '2026-11-06': '2건',
+  '2026-11-10': '1건',
+  '2026-11-14': '3건',
+};
+
+function ReservationDayGrid() {
+  const weeks = useCalendarWeeks();
+  const descriptionPrefix = useId();
+
+  return (
+    <CalendarDayGrid>
+      {weeks.map((week) => (
+        <CalendarWeekRow key={week[0]?.toString()}>
+          {week.map((day) => {
+            const date = day.toString();
+            const label = reservationLabels[date];
+            const descriptionId = label ? `${descriptionPrefix}-${date}` : undefined;
+
+            return (
+              <CalendarDayCell
+                key={date}
+                value={day}
+                aria-describedby={descriptionId}
+              >
+                <DayContent>
+                  <span>{day.day}</span>
+                  {label && (
+                    <Count id={descriptionId}>
+                      <ScreenReaderText>예약 </ScreenReaderText>
+                      {label}
+                    </Count>
+                  )}
+                </DayContent>
+              </CalendarDayCell>
+            );
+          })}
+        </CalendarWeekRow>
+      ))}
+    </CalendarDayGrid>
+  );
+}
+
+export default function ReservationCalendar() {
+  const [value, setValue] = useState('2026-11-06');
+
+  return (
+    <div>
+      <Calendar
+        value={value}
+        onChangeValue={setValue}
+      >
+        <CalendarView view="day">
+          <CalendarHeader>
+            <CalendarViewTrigger />
+            <div>
+              <CalendarPrevTrigger />
+              <CalendarNextTrigger />
+            </div>
+          </CalendarHeader>
+          <ReservationDayGrid />
+        </CalendarView>
+        <CalendarView view="month">
+          <CalendarHeader />
+          <CalendarMonthGrid />
+        </CalendarView>
+        <CalendarView view="year">
+          <CalendarHeader />
+          <CalendarYearGrid />
+        </CalendarView>
+      </Calendar>
+      <output>{value} 예약 {reservationLabels[value] ?? '0건'}</output>
+    </div>
+  );
+}
+```
+
+`useCalendarWeeks()`는 현재 보기의 날짜를 주별로 반환합니다. 이 훅은 `Calendar` 안에서 렌더링되는 컴포넌트에서 호출하세요. 각 날짜의 `day`는 화면에 표시할 일자 숫자이고, `toString()`은 예약 정보를 찾을 때 사용할 `YYYY-MM-DD` 문자열입니다.
+
+셀 안에는 텍스트, 아이콘, 배지 같은 비대화형 JSX를 넣을 수 있습니다. 날짜 선택과 키보드 이동은 `CalendarDayCell`이 처리합니다. 예시에서는 예약 건수에 고유 ID를 붙이고 `aria-describedby`로 연결해 화면 낭독기도 해당 날짜의 예약 건수를 안내합니다.
+
+## Props
+
+### Calendar
+
+<PropsTable
+  type={{
+    value: {
+      required: true,
+      type: 'string | [string, string]',
+      description: '선택한 날짜. 기간 선택에서는 시작일과 종료일을 배열로 전달',
+    },
+    onChangeValue: {
+      required: true,
+      type: '((value: string) => void) | ((value: [string, string]) => void)',
+      description: '선택이 바뀌면 단일 모드에서는 날짜 문자열, 기간 모드에서는 시작일과 종료일 배열을 전달',
+    },
+    selectionMode: {
+      type: "'single' | 'range'",
+      default: "'single'",
+      description: '기간을 선택할 때 range로 지정',
+    },
+    disabled: {
+      type: 'boolean',
+      default: 'false',
+      description: '달력 비활성화',
+    },
+    className: {
+      type: 'string',
+      description: '달력의 바깥 요소에 적용할 클래스',
+    },
+    children: {
+      type: 'ReactNode',
+      description: '달력을 구성할 뷰와 그리드. 생략하면 기본 일·월·연도 보기를 표시',
+    },
+  }}
+/>
+
+### CalendarView
+
+`view="month"`에는 `CalendarMonthGrid`, `view="year"`에는 `CalendarYearGrid`를 넣습니다. 두 그리드 모두 필수 props가 없으며, `className`으로 표에 클래스를 적용할 수 있습니다.
+
+<PropsTable
+  type={{
+    view: {
+      required: true,
+      type: "'day' | 'month' | 'year'",
+      description: '이 보기가 표시될 단계',
+    },
+    children: {
+      type: 'ReactNode',
+      description: '해당 보기의 헤더와 그리드',
+    },
+  }}
+/>
+
+### CalendarDayGrid
+
+<PropsTable
+  type={{
+    children: {
+      type: 'ReactNode',
+      description: 'CalendarWeekRow로 구성한 주 목록. 생략하면 기본 날짜 행과 셀을 표시',
+    },
+    className: {
+      type: 'string',
+      description: '날짜 그리드에 적용할 클래스',
+    },
+  }}
+/>
+
+
+### CalendarWeekRow · CalendarDayCell
+
+`CalendarWeekRow` 안에 한 주의 날짜를 순서대로 배치합니다. 각 `CalendarDayCell`의 필수 prop인 `value`에는 `useCalendarWeeks()`에서 받은 날짜 객체를 그대로 전달합니다. 셀 내용을 바꿀 때는 `children`을 사용하고, 추가 설명은 `aria-describedby`로 연결합니다.
