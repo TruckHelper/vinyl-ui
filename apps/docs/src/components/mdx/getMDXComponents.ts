@@ -12,6 +12,8 @@ import CaptionDemo from '../docs/CaptionDemo';
 import CheckboxDemo from '../docs/CheckboxDemo';
 import CodeBlock from '../docs/CodeBlock';
 import ComboboxDemo from '../docs/ComboboxDemo';
+import DatePickerDemo from '../docs/DatePickerDemo';
+import DateRangePickerDemo from '../docs/DateRangePickerDemo';
 import EmptyStateDemo from '../docs/EmptyStateDemo';
 import FieldGroupDemo from '../docs/FieldGroupDemo';
 import FileUploadDemo, { SortedFileUploadDemo } from '../docs/FileUploadDemo';
@@ -87,6 +89,8 @@ const baseComponents: MDXComponents = {
   CheckboxDemo,
   AgreementItemDemo,
   ComboboxDemo,
+  DatePickerDemo,
+  DateRangePickerDemo,
   EmptyStateDemo,
   FieldGroupDemo,
   FileUploadDemo,
