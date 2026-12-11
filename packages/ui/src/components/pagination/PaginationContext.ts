@@ -30,6 +30,14 @@ export function normalizeSize(size = 10) {
   return Number.isSafeInteger(size) && size > 0 ? size : 10;
 }
 
+export function getPageNumbers({ page, totalPages }: PaginationState, groupSize?: number) {
+  const size = normalizeSize(groupSize);
+  const start = Math.floor((page - 1) / size) * size + 1;
+  const length = Math.min(size, totalPages - start + 1);
+
+  return Array.from({ length }, (_, index) => start + index);
+}
+
 function clampPage(page: number, totalPages: number) {
   return Math.max(1, Math.min(Math.trunc(page) || 1, totalPages));
 }

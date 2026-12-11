@@ -1,13 +1,14 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useId } from 'react';
 import { Pagination as ArkPagination } from '@ark-ui/react';
 
 import { styled } from 'styled-system/jsx/factory';
 
-import { PaginationContext, usePaginationState } from './PaginationContext';
+import { getPageNumbers, PaginationContext, usePaginationState } from './PaginationContext';
 import { PaginationFirstTrigger } from './PaginationFirstTrigger';
-import { PaginationItems } from './PaginationItems';
+import { PaginationItem } from './PaginationItem';
 import { PaginationLastTrigger } from './PaginationLastTrigger';
 import { PaginationNextTrigger } from './PaginationNextTrigger';
 import { PaginationPrevTrigger } from './PaginationPrevTrigger';
@@ -20,6 +21,11 @@ const Container = styled('nav', {
     gap: { base: '8', tablet: '4' },
   },
 });
+
+const GROUPS = [
+  { name: 'desktop', size: 10 },
+  { name: 'mobile', size: 5 },
+] as const;
 
 const TRANSLATIONS = {
   rootLabel: '페이지네이션',
@@ -51,6 +57,7 @@ export function Pagination({
   children,
   onChangePage,
 }: PaginationProps) {
+  const id = useId();
   const pagination = usePaginationState({ count, pageSize, page, disabled, onChangePage });
 
   return (
@@ -68,7 +75,14 @@ export function Pagination({
             <>
               <PaginationFirstTrigger />
               <PaginationPrevTrigger />
-              <PaginationItems />
+              {GROUPS.map(({ name, size }) => getPageNumbers(pagination, size).map((value) => (
+                <PaginationItem
+                  key={`${name}-${value}`}
+                  id={`${id}-${name}-${value}`}
+                  data-group={name}
+                  value={value}
+                />
+              )))}
               <PaginationNextTrigger />
               <PaginationLastTrigger />
             </>

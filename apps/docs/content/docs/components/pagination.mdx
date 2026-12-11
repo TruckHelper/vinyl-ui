@@ -96,20 +96,6 @@ export default function CustomPaginationDemo() {
 
 첫 페이지와 마지막 페이지로 이동하는 버튼도 글자나 아이콘을 자식으로 넣어 바꿀 수 있습니다. 자식을 생략하면 기본 화살표 아이콘이 표시됩니다.
 
-이전·다음 버튼과 기본 반응형 번호 목록만 사용하려면 다음과 같이 구성합니다.
-
-```tsx
-<Pagination
-  count={250}
-  page={page}
-  onChangePage={handleChangePage}
->
-  <PaginationPrevTrigger />
-  <PaginationItems />
-  <PaginationNextTrigger />
-</Pagination>
-```
-
 ## 페이지 상태와 번호 묶음 관리
 
 `usePagination`에 전체 데이터 수를 전달하면 컴포넌트 외부에서도 현재 페이지와 번호 묶음을 관리할 수 있습니다. 위 예시는 3페이지에서 시작합니다. **다음**을 누르면 `04~06`, **끝**을 누르면 `07~08`이 표시됩니다.
