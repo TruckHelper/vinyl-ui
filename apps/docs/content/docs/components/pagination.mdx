@@ -40,11 +40,9 @@ export default function PaginationExample() {
 }
 ```
 
-## 탐색 버튼과 페이지 번호 커스텀
+## 탐색 버튼과 페이지 번호 조합
 
-`Pagination`에 자식을 넣으면 원하는 순서로 버튼을 배치할 수 있습니다. 아래 예시에서 **다음**을 누르면 번호가 `01~03`에서 `04~06`으로 바뀝니다. 마지막 묶음에는 `07`과 `08`만 표시됩니다.
-
-버튼 모양을 바꿀 때는 `styled(PaginationPrevTrigger, …)`처럼 원하는 컴포넌트를 직접 감싸세요. 이 예시는 네 탐색 버튼에 같은 스타일을 적용하고, `PaginationItem`의 선택 상태를 강조합니다.
+`Pagination`에 자식을 넣으면 원하는 순서로 버튼을 배치할 수 있습니다.
 
 <Preview>
   <CustomPaginationDemo />
@@ -53,7 +51,6 @@ export default function PaginationExample() {
 ```tsx
 'use client';
 
-import { Icon } from '@bigmobility/vinyl-ui/icon';
 import {
   Pagination,
   PaginationFirstTrigger,
@@ -64,63 +61,6 @@ import {
   usePagination,
 } from '@bigmobility/vinyl-ui/pagination';
 
-import { styled } from 'styled-system/jsx';
-
-const Frame = styled('div', {
-  base: { width: '100%', containerType: 'inline-size' },
-});
-
-const Navigation = styled(Pagination, {
-  base: {
-    '&&': { gap: '6' },
-    '@container (27rem <= width < 36rem)': { '&&': { gap: '4' } },
-    '@container (width < 27rem)': { '&&': { gap: '2' } },
-  },
-}, { forwardProps: ['page'] });
-
-const triggerStyle = {
-  '&&': {
-    height: '3.2rem',
-    minWidth: '4.8rem',
-    paddingInline: '8',
-    gap: '4',
-    border: '1px solid {colors.layout.default-line}',
-    fontSize: 'button.small',
-    _hover: { borderColor: 'layout.strong-line' },
-    _disabled: {
-      borderColor: 'layout.bg-light-gray',
-      backgroundColor: 'transparent',
-    },
-  },
-  '@container (27rem <= width < 36rem)': {
-    '&&': { minWidth: '4rem', paddingInline: '4' },
-  },
-  '@container (width < 27rem)': {
-    '&&': { minWidth: '3.4rem', paddingInline: '2' },
-  },
-} as const;
-
-const First = styled(PaginationFirstTrigger, { base: { ...triggerStyle } });
-const Previous = styled(PaginationPrevTrigger, { base: { ...triggerStyle } });
-const Next = styled(PaginationNextTrigger, { base: { ...triggerStyle } });
-const Last = styled(PaginationLastTrigger, { base: { ...triggerStyle } });
-
-const Arrow = styled(Icon, {
-  base: { '@container (width < 36rem)': { '&&': { display: 'none' } } },
-});
-
-const PageNumber = styled(PaginationItem, {
-  base: {
-    '&&': {
-      height: '3.2rem',
-      minWidth: '3.2rem',
-      _selected: { backgroundColor: 'layout.primary', color: 'text.default-light' },
-    },
-    '@container (27rem <= width < 36rem)': { '&&': { minWidth: '2.8rem' } },
-    '@container (width < 27rem)': { '&&': { minWidth: '2.4rem' } },
-  },
-});
-
 export default function CustomPaginationDemo() {
   const count = 80;
   const { page, pages, setPage } = usePagination({
@@ -130,32 +70,22 @@ export default function CustomPaginationDemo() {
   });
 
   return (
-    <Frame>
-      <Navigation
-        count={count}
-        page={page}
-        onChangePage={({ page }) => setPage(page)}
-      >
-        <First>처음</First>
-        <Previous>
-          <Arrow name="chevron-left" />
-          이전
-        </Previous>
-        {pages.map((number) => (
-          <PageNumber
-            key={number}
-            value={number}
-          >
-            {String(number).padStart(2, '0')}
-          </PageNumber>
-        ))}
-        <Next>
-          다음
-          <Arrow name="chevron-right" />
-        </Next>
-        <Last>끝</Last>
-      </Navigation>
-    </Frame>
+    <Pagination
+      count={count}
+      page={page}
+      onChangePage={({ page }) => setPage(page)}
+    >
+      <PaginationFirstTrigger />
+      <PaginationPrevTrigger />
+      {pages.map((number) => (
+        <PaginationItem
+          key={number}
+          value={number}
+        />
+      ))}
+      <PaginationNextTrigger />
+      <PaginationLastTrigger />
+    </Pagination>
   );
 }
 ```
@@ -166,7 +96,7 @@ export default function CustomPaginationDemo() {
 
 ## 페이지 상태와 번호 묶음 관리
 
-`usePagination`에 전체 데이터 수를 전달하면 컴포넌트 외부에서도 현재 페이지와 번호 묶음을 관리할 수 있습니다. 위 예시는 3페이지에서 시작합니다. **다음**을 누르면 `04~06`, **끝**을 누르면 `07~08`이 표시됩니다.
+`usePagination`에 전체 데이터 수를 전달하면 컴포넌트 외부에서도 현재 페이지와 번호 묶음을 관리할 수 있습니다. 위 예시는 3페이지에서 시작해 번호를 세 개씩 보여줍니다. 다음 페이지로 이동하면 4~6이, 마지막 페이지로 이동하면 7과 8이 표시됩니다.
 
 - `pageSize`는 한 페이지에 담는 데이터 수, `groupSize`는 한 번에 보여 주는 페이지 번호 수입니다. 기본값은 각각 10입니다.
 - `defaultPage`로 시작 페이지를 정합니다. 생략하면 1페이지에서 시작합니다.
