@@ -100,19 +100,61 @@ export default function CustomPaginationDemo() {
 
 위 예시는 3페이지에서 시작해 번호를 세 개씩 보여줍니다. 다음 페이지로 이동하면 4~6이, 마지막 페이지로 이동하면 7과 8이 표시됩니다.
 
-- `pageSize`는 한 페이지에 담는 데이터 수, `groupSize`는 한 번에 보여 주는 페이지 번호 수입니다. 기본값은 각각 10입니다.
-- `defaultPage`로 시작 페이지를 정합니다. 생략하면 1페이지에서 시작합니다.
-- URL이나 상위 화면에서 현재 페이지를 관리한다면 `page`와 `onChangePage`를 함께 전달하세요. `setPage`를 호출하면 변경 요청이 전달되고, 화면에서 새 `page`를 넘기면 선택이 바뀝니다.
-- `Pagination` 안의 자식 컴포넌트에서는 `usePagination(3)`처럼 묶음 크기만 전달해 상위 페이지 상태를 읽을 수 있습니다.
+### usePagination Props
 
-| 반환값 | 설명 |
-| --- | --- |
-| `page` | 현재 페이지 번호 |
-| `pages` | 현재 묶음의 페이지 번호 배열 |
-| `totalPages` | 전체 페이지 수 |
-| `setPage` | 이동할 페이지 번호를 받는 함수 |
-| `hasPreviousPage`, `hasNextPage` | 이전·다음 페이지가 있는지 여부 |
-| `disabled` | 페이지 이동이 비활성화되어 있는지 여부 |
+훅을 단독으로 사용할 때는 아래 옵션을 객체로 전달합니다. `Pagination`의 자식 컴포넌트에서는 `usePagination(3)`처럼 묶음 크기만 지정해 상위 컴포넌트의 페이지 상태를 사용할 수 있습니다.
+
+<PropsTable
+  type={{
+    count: {
+      type: 'number',
+      required: true,
+      description: '전체 데이터 수',
+    },
+    pageSize: {
+      type: 'number',
+      default: '10',
+      description: '한 페이지에 담을 데이터 수',
+    },
+    groupSize: {
+      type: 'number',
+      default: '10',
+      description: '한 번에 표시할 페이지 번호 수',
+    },
+    defaultPage: {
+      type: 'number',
+      default: '1',
+      description: '훅이 직접 상태를 관리할 때의 시작 페이지',
+    },
+    page: {
+      type: 'number',
+      description: 'URL이나 상위 화면에서 관리하는 현재 페이지 번호',
+    },
+    onChangePage: {
+      type: '({ page }: { page: number }) => void',
+      description: '페이지 이동을 요청할 때 새 페이지 번호를 전달받는 함수',
+    },
+    disabled: {
+      type: 'boolean',
+      default: 'false',
+      description: '페이지 이동을 막을지 여부',
+    },
+  }}
+/>
+
+### 반환값
+
+| 이름 | 타입 | 설명 |
+| --- | --- | --- |
+| `page` | `number` | 현재 페이지 번호 |
+| `pages` | `number[]` | 현재 묶음에 속한 페이지 번호 배열 |
+| `totalPages` | `number` | 전체 페이지 수 |
+| `setPage` | `(page: number) => void` | 지정한 페이지로 이동을 요청하는 함수 |
+| `hasPreviousPage` | `boolean` | 이전 페이지가 있는지 여부 |
+| `hasNextPage` | `boolean` | 다음 페이지가 있는지 여부 |
+| `disabled` | `boolean` | 페이지 이동이 비활성화되어 있는지 여부 |
+
+외부에서 `page`를 전달하면 `setPage`를 호출할 때 `onChangePage`로 새 번호를 받습니다. 이 번호로 `page`를 갱신하면 선택한 페이지가 바뀝니다.
 
 ## 라우터 연동
 
