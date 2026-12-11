@@ -56,48 +56,43 @@ import {
   PaginationItem,
   PaginationNextTrigger,
   PaginationPrevTrigger,
-  usePagination,
 } from '@bigmobility/vinyl-ui/pagination';
-
-function PageNumbers() {
-  const { pages } = usePagination(3);
-
-  return (
-    <>
-      {pages.map((page) => (
-        <PaginationItem
-          key={page}
-          value={page}
-        >
-          {String(page).padStart(2, '0')}
-        </PaginationItem>
-      ))}
-    </>
-  );
-}
 
 export default function CustomPaginationDemo() {
   const [page, setPage] = useState(3);
+  const count = 80;
+  const pageSize = 10;
+  const groupSize = 3;
+  const totalPages = Math.ceil(count / pageSize);
+  const start = Math.floor((page - 1) / groupSize) * groupSize + 1;
+  const length = Math.min(groupSize, totalPages - start + 1);
+  const pages = Array.from({ length }, (_, index) => start + index);
 
   return (
     <Pagination
-      count={80}
+      count={count}
+      pageSize={pageSize}
       page={page}
       onChangePage={({ page }) => setPage(page)}
     >
       <PaginationPrevTrigger>이전</PaginationPrevTrigger>
-      <PageNumbers />
+      {pages.map((number) => (
+        <PaginationItem
+          key={number}
+          value={number}
+        >
+          {String(number).padStart(2, '0')}
+        </PaginationItem>
+      ))}
       <PaginationNextTrigger>다음</PaginationNextTrigger>
     </Pagination>
   );
 }
 ```
 
-`usePagination(3)`은 현재 페이지가 속한 묶음의 번호 배열(`pages`), 현재 페이지(`page`), 전체 페이지 수(`totalPages`), 비활성 여부(`disabled`)를 반환합니다. `Pagination` 안에 렌더링되는 컴포넌트에서 호출하세요. 인수를 생략하면 한 묶음에 최대 10개를 표시합니다.
-
 `PaginationItem`의 `value`에는 이동할 페이지 번호를 숫자로 전달합니다. 자식을 생략하면 번호를 그대로 표시합니다.
 
-기본 반응형 번호 목록을 쓰려면 위 예시의 `PageNumbers` 자리에 `PaginationItems`를 넣으세요. 첫 페이지와 마지막 페이지로 바로 이동하려면 양쪽에 `PaginationFirstTrigger`와 `PaginationLastTrigger`를 추가하세요.
+기본 반응형 번호 목록을 쓰려면 위 예시의 `pages.map(...)` 자리에 `PaginationItems`를 넣으세요. 첫 페이지와 마지막 페이지로 바로 이동하려면 양쪽에 `PaginationFirstTrigger`와 `PaginationLastTrigger`를 추가하세요.
 
 ```tsx
 <Pagination
@@ -110,6 +105,8 @@ export default function CustomPaginationDemo() {
   <PaginationNextTrigger />
 </Pagination>
 ```
+
+번호 묶음을 자동으로 계산하려면 `Pagination`의 자식 컴포넌트에서 `usePagination(3)`을 호출하세요. 이 훅은 현재 페이지가 속한 묶음의 번호 배열(`pages`), 현재 페이지(`page`), 전체 페이지 수(`totalPages`), 비활성 여부(`disabled`)를 반환합니다. 인수를 생략하면 한 묶음에 최대 10개를 표시합니다.
 
 ## 라우터 연동
 
@@ -207,7 +204,7 @@ export default function ListPagination({ count }: { count: number }) {
 
 ## 접근성
 
-- Ark UI `Pagination` 기반입니다. 루트는 `nav` 요소이고 이름은 "페이지네이션"입니다.
+- 루트는 `nav` 요소이고 이름은 "페이지네이션"입니다.
 - 모든 버튼은 네이티브 `button`이라 Tab으로 이동하고 Enter나 Space로 누릅니다. 비활성 버튼은 탭 순서에서 빠집니다.
 - 현재 페이지 번호는 `aria-current="page"`로 표시됩니다.
 - 버튼 이름은 "첫 페이지", "이전 페이지", "3 페이지", "다음 페이지", "마지막 페이지"이며, 마지막 페이지 번호는 "마지막 페이지, 25 페이지"로 읽힙니다.
