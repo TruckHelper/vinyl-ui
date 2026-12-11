@@ -1,0 +1,282 @@
+---
+title: Pagination
+description: 목록을 여러 페이지로 나눠 이동하는 페이지네이션 컴포넌트
+---
+
+전체 데이터 수(`count`)와 한 페이지에 담을 데이터 수(`pageSize`)로 총 페이지 수를 계산하고, 첫 페이지·이전·번호·다음·마지막 페이지 버튼을 한 줄로 보여줍니다. 번호는 고정된 묶음 단위로 보여주며 현재 페이지가 속한 묶음만 표시됩니다. 묶음 크기는 화면 폭에 따라 10개 또는 5개로 바뀝니다.
+
+## 기본 예시
+
+현재 페이지 번호는 목록을 보여주는 화면에서 별도로 관리합니다. 사용자가 페이지를 선택하면 선택한 번호를 저장하고, 해당 페이지의 목록을 보여줍니다.
+
+첫 페이지에서는 첫 페이지·이전 버튼이, 마지막 페이지에서는 다음·마지막 페이지 버튼이 비활성화됩니다.
+
+<Preview>
+  <PaginationDemo />
+</Preview>
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+import { Pagination } from '@bigmobility/vinyl-ui/pagination';
+
+export default function PaginationExample() {
+  const [page, setPage] = useState(1);
+
+  const handleChangePage = ({ page }: { page: number }) => {
+    setPage(page);
+  };
+
+  return (
+    <Pagination
+      count={250}
+      pageSize={10}
+      page={page}
+      onChangePage={handleChangePage}
+    />
+  );
+}
+```
+
+## 탐색 버튼과 페이지 번호 조합
+
+`Pagination`에 자식을 넣으면 원하는 순서로 버튼을 배치할 수 있습니다.
+
+<Preview>
+  <CustomPaginationDemo />
+</Preview>
+
+```tsx
+'use client';
+
+import {
+  Pagination,
+  PaginationFirstTrigger,
+  PaginationItem,
+  PaginationLastTrigger,
+  PaginationNextTrigger,
+  PaginationPrevTrigger,
+  usePagination,
+} from '@bigmobility/vinyl-ui/pagination';
+
+export default function CustomPaginationDemo() {
+  const count = 80;
+  const { page, pages, setPage } = usePagination({
+    count,
+    defaultPage: 3,
+    groupSize: 3,
+  });
+
+  return (
+    <Pagination
+      count={count}
+      page={page}
+      onChangePage={({ page }) => setPage(page)}
+    >
+      <PaginationFirstTrigger />
+      <PaginationPrevTrigger />
+      {pages.map((number) => (
+        <PaginationItem
+          key={number}
+          value={number}
+        />
+      ))}
+      <PaginationNextTrigger />
+      <PaginationLastTrigger />
+    </Pagination>
+  );
+}
+```
+
+`PaginationItem`의 `value`에는 이동할 페이지 번호를 숫자로 전달합니다. 자식을 생략하면 번호를 그대로 표시합니다.
+
+첫 페이지와 마지막 페이지로 이동하는 버튼도 글자나 아이콘을 자식으로 넣어 바꿀 수 있습니다. 자식을 생략하면 기본 화살표 아이콘이 표시됩니다.
+
+## usePagination으로 페이지 상태 관리하기
+
+`usePagination`은 현재 페이지와 페이지 번호 묶음을 관리할 수 있는 커스텀 훅입니다. 전체 데이터 수를 전달하면 `Pagination` 외부에서도 사용할 수 있습니다.
+
+위 예시는 3페이지에서 시작해 번호를 세 개씩 보여줍니다. 다음 페이지로 이동하면 4~6이, 마지막 페이지로 이동하면 7과 8이 표시됩니다.
+
+### Parameters
+
+`usePagination`은 옵션 객체 또는 숫자 하나를 받습니다.
+
+- `usePagination({ count: 80, groupSize: 3 })`처럼 옵션 객체를 전달하면 훅이 독립적으로 동작합니다.
+- `Pagination`의 자식 컴포넌트에서 `usePagination(3)`을 호출하면 상위 컴포넌트의 페이지 상태를 사용하고 번호를 3개씩 묶습니다. `usePagination()`처럼 인수를 생략하면 10개씩 묶습니다.
+
+옵션 객체에는 다음 필드를 지정할 수 있습니다.
+
+<PropsTable
+  nameLabel="Option"
+  type={{
+    count: {
+      type: 'number',
+      required: true,
+      description: '전체 데이터 수',
+    },
+    pageSize: {
+      type: 'number',
+      default: '10',
+      description: '한 페이지에 담을 데이터 수',
+    },
+    groupSize: {
+      type: 'number',
+      default: '10',
+      description: '한 번에 표시할 페이지 번호 수',
+    },
+    defaultPage: {
+      type: 'number',
+      default: '1',
+      description: '훅이 직접 상태를 관리할 때의 시작 페이지',
+    },
+    page: {
+      type: 'number',
+      description: 'URL이나 상위 화면에서 관리하는 현재 페이지 번호',
+    },
+    onChangePage: {
+      type: '({ page }: { page: number }) => void',
+      description: '페이지 이동을 요청할 때 새 페이지 번호를 전달받는 함수',
+    },
+    disabled: {
+      type: 'boolean',
+      default: 'false',
+      description: '페이지 이동을 막을지 여부',
+    },
+  }}
+/>
+
+### Returns
+
+`usePagination`은 다음 속성과 함수를 담은 객체를 반환합니다.
+
+| 이름 | 타입 | 설명 |
+| --- | --- | --- |
+| `page` | `number` | 현재 페이지 번호 |
+| `pages` | `number[]` | 현재 묶음에 속한 페이지 번호 배열 |
+| `totalPages` | `number` | 전체 페이지 수 |
+| `setPage` | `(page: number) => void` | 지정한 페이지로 이동을 요청하는 함수 |
+| `hasPreviousPage` | `boolean` | 이전 페이지가 있는지 여부 |
+| `hasNextPage` | `boolean` | 다음 페이지가 있는지 여부 |
+| `disabled` | `boolean` | 페이지 이동이 비활성화되어 있는지 여부 |
+
+외부에서 `page`를 전달하면 `setPage`를 호출할 때 `onChangePage`로 새 번호를 받습니다. 이 번호로 `page`를 갱신하면 선택한 페이지가 바뀝니다.
+
+## 라우터 연동
+
+페이지를 주소의 쿼리로 관리할 때는 `onChangePage`에서 라우터로 이동하고, 주소에서 읽은 값을 `page`로 넘깁니다.
+
+```tsx
+'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+
+import { Pagination } from '@bigmobility/vinyl-ui/pagination';
+
+export default function ListPagination({ count }: { count: number }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = Number(searchParams.get('page') ?? 1);
+
+  const handleChangePage = ({ page }: { page: number }) => {
+    router.push(`?page=${page}`);
+  };
+
+  return (
+    <Pagination
+      count={count}
+      pageSize={10}
+      page={page}
+      onChangePage={handleChangePage}
+    />
+  );
+}
+```
+
+## 화면 폭
+
+기본 번호 목록은 화면 폭에 따라 묶음 크기가 바뀝니다. 768px 이상에서는 번호 10개(`1~10`, `11~20`)와 간격 4px, 그보다 좁으면 번호 5개(`1~5`, `6~10`)와 간격 8px로 보입니다. 별도 prop 없이 CSS로 전환되어, 서버 렌더링 결과와 화면이 어긋나지 않습니다.
+
+## 비활성
+
+`disabled`를 주면 모든 버튼이 비활성화됩니다.
+
+<Preview>
+  <PaginationDemo
+    disabled
+    initialPage={3}
+  />
+</Preview>
+
+```tsx
+<Pagination
+  count={250}
+  pageSize={10}
+  page={page}
+  disabled
+  onChangePage={handleChangePage}
+/>
+```
+
+## Props
+
+<PropsTable
+  type={{
+    count: {
+      required: true,
+      type: 'number',
+      description: '전체 데이터 수',
+    },
+    pageSize: {
+      type: 'number',
+      default: '10',
+      description: '한 페이지에 담을 데이터 수',
+    },
+    page: {
+      required: true,
+      type: 'number',
+      description: '현재 페이지. 1부터 시작',
+    },
+    onChangePage: {
+      required: true,
+      type: `({ page }: {
+    page: number;
+  }) => void`,
+      description: '페이지를 바꾸려 할 때 호출',
+    },
+    children: {
+      type: 'ReactNode',
+      description: '직접 구성할 탐색 버튼과 페이지 번호 목록',
+    },
+    disabled: {
+      type: 'boolean',
+      default: 'false',
+      description: '모든 버튼 비활성 여부',
+    },
+  }}
+/>
+
+## 접근성
+
+- 루트는 `nav` 요소이고 이름은 "페이지네이션"입니다.
+- 모든 버튼은 네이티브 `button`이라 Tab으로 이동하고 Enter나 Space로 누릅니다. 비활성 버튼은 탭 순서에서 빠집니다.
+- 현재 페이지 번호는 `aria-current="page"`로 표시됩니다.
+- 버튼 이름은 "첫 페이지", "이전 페이지", "3 페이지", "다음 페이지", "마지막 페이지"이며, 마지막 페이지 번호는 "마지막 페이지, 25 페이지"로 읽힙니다.
+
+## 토큰 커스터마이징
+
+Pagination은 아래 시맨틱 토큰을 참조합니다. ([테마](/docs/theming) 참고).
+
+| 토큰 | 미리보기 | 용도 |
+| --- | --- | --- |
+| `text.soft` | <Swatch token="text.soft" /> | 기본 번호·아이콘 색 |
+| `layout.bg-light-gray` | <Swatch token="layout.bg-light-gray" /> | hover 배경 |
+| `layout.primary-subtle` | <Swatch token="layout.primary-subtle" /> | 현재 페이지·누른 상태 배경 |
+| `text.accent-primary` | <Swatch token="text.accent-primary" /> | 현재 페이지·누른 상태 글자색 |
+| `layout.bg-disable` | <Swatch token="layout.bg-disable" /> | 비활성 배경 |
+| `text.disable` | <Swatch token="text.disable" /> | 비활성 글자색 |
+| `layout.highlight-line` | <Swatch token="layout.highlight-line" /> | 포커스 링 |
+
+이 밖에 번호 타이포는 `button.small-normal`을 사용합니다.
