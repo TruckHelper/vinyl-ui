@@ -6,7 +6,7 @@ import { Pagination as ArkPagination } from '@ark-ui/react';
 import { Icon } from '../icon/Icon';
 
 import { TriggerButton } from './PaginationButton';
-import { usePaginationDisabled } from './PaginationDisabledContext';
+import { usePaginationDisabled } from './PaginationContext';
 
 export type PaginationPrevTriggerProps = Omit<ComponentProps<typeof ArkPagination.PrevTrigger>, 'asChild'>;
 

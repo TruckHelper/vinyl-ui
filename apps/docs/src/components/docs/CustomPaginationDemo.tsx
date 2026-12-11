@@ -1,31 +1,30 @@
 'use client';
 
-import { useState } from 'react';
-
 import {
   Pagination,
+  PaginationFirstTrigger,
   PaginationItem,
+  PaginationLastTrigger,
   PaginationNextTrigger,
   PaginationPrevTrigger,
+  usePagination,
 } from '@bigmobility/vinyl-ui/pagination';
 
 export default function CustomPaginationDemo() {
-  const [page, setPage] = useState(3);
   const count = 80;
-  const pageSize = 10;
-  const groupSize = 3;
-  const totalPages = Math.ceil(count / pageSize);
-  const start = Math.floor((page - 1) / groupSize) * groupSize + 1;
-  const length = Math.min(groupSize, totalPages - start + 1);
-  const pages = Array.from({ length }, (_, index) => start + index);
+  const { page, pages, setPage } = usePagination({
+    count,
+    defaultPage: 3,
+    groupSize: 3,
+  });
 
   return (
     <Pagination
       count={count}
-      pageSize={pageSize}
       page={page}
       onChangePage={({ page }) => setPage(page)}
     >
+      <PaginationFirstTrigger>처음</PaginationFirstTrigger>
       <PaginationPrevTrigger>이전</PaginationPrevTrigger>
       {pages.map((number) => (
         <PaginationItem
@@ -36,6 +35,7 @@ export default function CustomPaginationDemo() {
         </PaginationItem>
       ))}
       <PaginationNextTrigger>다음</PaginationNextTrigger>
+      <PaginationLastTrigger>끝</PaginationLastTrigger>
     </Pagination>
   );
 }

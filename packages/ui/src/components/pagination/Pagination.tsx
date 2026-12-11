@@ -5,7 +5,7 @@ import { Pagination as ArkPagination } from '@ark-ui/react';
 
 import { styled } from 'styled-system/jsx/factory';
 
-import { PaginationDisabledContext } from './PaginationDisabledContext';
+import { PaginationContext, usePaginationState } from './PaginationContext';
 import { PaginationFirstTrigger } from './PaginationFirstTrigger';
 import { PaginationItems } from './PaginationItems';
 import { PaginationLastTrigger } from './PaginationLastTrigger';
@@ -51,24 +51,19 @@ export function Pagination({
   children,
   onChangePage,
 }: PaginationProps) {
-  const totalPages = Math.ceil(count / pageSize);
-  const currentPage = Math.min(Math.max(page, 1), Math.max(totalPages, 1));
-
-  const handleChangePage = (details: { page: number }) => {
-    onChangePage({ page: details.page });
-  };
+  const pagination = usePaginationState({ count, pageSize, page, disabled, onChangePage });
 
   return (
     <ArkPagination.Root
-      count={count}
-      pageSize={pageSize}
-      page={currentPage}
+      count={pagination.count}
+      pageSize={pagination.pageSize}
+      page={pagination.page}
       translations={TRANSLATIONS}
-      onPageChange={handleChangePage}
+      onPageChange={({ page }) => pagination.setPage(page)}
       asChild
     >
       <Container className={className}>
-        <PaginationDisabledContext.Provider value={disabled}>
+        <PaginationContext.Provider value={pagination}>
           {children ?? (
             <>
               <PaginationFirstTrigger />
@@ -78,7 +73,7 @@ export function Pagination({
               <PaginationLastTrigger />
             </>
           )}
-        </PaginationDisabledContext.Provider>
+        </PaginationContext.Provider>
       </Container>
     </ArkPagination.Root>
   );

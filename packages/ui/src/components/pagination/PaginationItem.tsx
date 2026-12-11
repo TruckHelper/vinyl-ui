@@ -6,7 +6,7 @@ import { Pagination as ArkPagination } from '@ark-ui/react';
 import { styled } from 'styled-system/jsx/factory';
 
 import { buttonStyle } from './PaginationButton';
-import { usePaginationDisabled } from './PaginationDisabledContext';
+import { usePaginationDisabled } from './PaginationContext';
 
 const PageButton = styled(ArkPagination.Item, {
   base: {

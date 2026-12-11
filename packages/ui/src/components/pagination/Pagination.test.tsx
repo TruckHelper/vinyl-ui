@@ -4,7 +4,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import {
   Pagination,
+  PaginationFirstTrigger,
   PaginationItem,
+  PaginationLastTrigger,
   PaginationNextTrigger,
   PaginationPrevTrigger,
   usePagination,
@@ -103,6 +105,25 @@ describe('Pagination', () => {
   });
 
   context('with custom children', () => {
+    it('navigates with custom first and last trigger content', async () => {
+      render((
+        <Pagination
+          count={95}
+          page={4}
+          onChangePage={handleChangePage}
+        >
+          <PaginationFirstTrigger>처음</PaginationFirstTrigger>
+          <PaginationLastTrigger>끝</PaginationLastTrigger>
+        </Pagination>
+      ));
+
+      fireEvent.click(screen.getByText('처음'));
+      await waitFor(() => expect(handleChangePage).toHaveBeenLastCalledWith({ page: 1 }));
+
+      fireEvent.click(screen.getByText('끝'));
+      await waitFor(() => expect(handleChangePage).toHaveBeenLastCalledWith({ page: 10 }));
+    });
+
     it('navigates with just the previous and next triggers', async () => {
       render((
         <Pagination

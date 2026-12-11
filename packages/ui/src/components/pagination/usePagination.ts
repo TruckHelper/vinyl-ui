@@ -1,17 +1,28 @@
 'use client';
 
-import { useContext } from 'react';
-import { usePaginationContext } from '@ark-ui/react';
+import type { PaginationOptions } from './PaginationContext';
+import { normalizeSize, usePaginationState } from './PaginationContext';
 
-import { PaginationDisabledContext } from './PaginationDisabledContext';
+export type UsePaginationOptions = PaginationOptions & {
+  groupSize?: number;
+};
 
-export function usePagination(groupSize = 10) {
-  const { page, totalPages } = usePaginationContext();
-  const disabled = useContext(PaginationDisabledContext);
-  const size = Number.isSafeInteger(groupSize) && groupSize > 0 ? groupSize : 10;
+export function usePagination(options: UsePaginationOptions | number = 10) {
+  const { page, totalPages, disabled, setPage } = usePaginationState(
+    typeof options === 'number' ? undefined : options,
+  );
+  const size = normalizeSize(typeof options === 'number' ? options : options.groupSize);
   const start = Math.floor((page - 1) / size) * size + 1;
   const length = Math.min(size, totalPages - start + 1);
   const pages = Array.from({ length }, (_, index) => start + index);
 
-  return { pages, page, totalPages, disabled };
+  return {
+    page,
+    pages,
+    totalPages,
+    setPage,
+    hasPreviousPage: page > 1,
+    hasNextPage: page < totalPages,
+    disabled,
+  };
 }

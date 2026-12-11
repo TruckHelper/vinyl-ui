@@ -51,32 +51,31 @@ export default function PaginationExample() {
 ```tsx
 'use client';
 
-import { useState } from 'react';
-
 import {
   Pagination,
+  PaginationFirstTrigger,
   PaginationItem,
+  PaginationLastTrigger,
   PaginationNextTrigger,
   PaginationPrevTrigger,
+  usePagination,
 } from '@bigmobility/vinyl-ui/pagination';
 
 export default function CustomPaginationDemo() {
-  const [page, setPage] = useState(3);
   const count = 80;
-  const pageSize = 10;
-  const groupSize = 3;
-  const totalPages = Math.ceil(count / pageSize);
-  const start = Math.floor((page - 1) / groupSize) * groupSize + 1;
-  const length = Math.min(groupSize, totalPages - start + 1);
-  const pages = Array.from({ length }, (_, index) => start + index);
+  const { page, pages, setPage } = usePagination({
+    count,
+    defaultPage: 3,
+    groupSize: 3,
+  });
 
   return (
     <Pagination
       count={count}
-      pageSize={pageSize}
       page={page}
       onChangePage={({ page }) => setPage(page)}
     >
+      <PaginationFirstTrigger>처음</PaginationFirstTrigger>
       <PaginationPrevTrigger>이전</PaginationPrevTrigger>
       {pages.map((number) => (
         <PaginationItem
@@ -87,6 +86,7 @@ export default function CustomPaginationDemo() {
         </PaginationItem>
       ))}
       <PaginationNextTrigger>다음</PaginationNextTrigger>
+      <PaginationLastTrigger>끝</PaginationLastTrigger>
     </Pagination>
   );
 }
@@ -94,7 +94,9 @@ export default function CustomPaginationDemo() {
 
 `PaginationItem`의 `value`에는 이동할 페이지 번호를 숫자로 전달합니다. 자식을 생략하면 번호를 그대로 표시합니다.
 
-기본 반응형 번호 목록을 쓰려면 위 예시의 `pages.map(...)` 자리에 `PaginationItems`를 넣으세요. 첫 페이지와 마지막 페이지로 바로 이동하려면 양쪽에 `PaginationFirstTrigger`와 `PaginationLastTrigger`를 추가하세요.
+첫 페이지와 마지막 페이지로 이동하는 버튼도 글자나 아이콘을 자식으로 넣어 바꿀 수 있습니다. 자식을 생략하면 기본 화살표 아이콘이 표시됩니다.
+
+이전·다음 버튼과 기본 반응형 번호 목록만 사용하려면 다음과 같이 구성합니다.
 
 ```tsx
 <Pagination
@@ -108,7 +110,23 @@ export default function CustomPaginationDemo() {
 </Pagination>
 ```
 
-번호 묶음을 자동으로 계산하려면 `Pagination`의 자식 컴포넌트에서 `usePagination(3)`을 호출하세요. 이 훅은 현재 페이지가 속한 묶음의 번호 배열(`pages`), 현재 페이지(`page`), 전체 페이지 수(`totalPages`), 비활성 여부(`disabled`)를 반환합니다. 인수를 생략하면 한 묶음에 최대 10개를 표시합니다.
+## 페이지 상태와 번호 묶음 관리
+
+`usePagination`에 전체 데이터 수를 전달하면 컴포넌트 외부에서도 현재 페이지와 번호 묶음을 관리할 수 있습니다. 위 예시는 3페이지에서 시작합니다. **다음**을 누르면 `04~06`, **끝**을 누르면 `07~08`이 표시됩니다.
+
+- `pageSize`는 한 페이지에 담는 데이터 수, `groupSize`는 한 번에 보여 주는 페이지 번호 수입니다. 기본값은 각각 10입니다.
+- `defaultPage`로 시작 페이지를 정합니다. 생략하면 1페이지에서 시작합니다.
+- URL이나 상위 화면에서 현재 페이지를 관리한다면 `page`와 `onChangePage`를 함께 전달하세요. `setPage`를 호출하면 변경 요청이 전달되고, 화면에서 새 `page`를 넘기면 선택이 바뀝니다.
+- `Pagination` 안의 자식 컴포넌트에서는 `usePagination(3)`처럼 묶음 크기만 전달해 상위 페이지 상태를 읽을 수 있습니다.
+
+| 반환값 | 설명 |
+| --- | --- |
+| `page` | 현재 페이지 번호 |
+| `pages` | 현재 묶음의 페이지 번호 배열 |
+| `totalPages` | 전체 페이지 수 |
+| `setPage` | 이동할 페이지 번호를 받는 함수 |
+| `hasPreviousPage`, `hasNextPage` | 이전·다음 페이지가 있는지 여부 |
+| `disabled` | 페이지 이동이 비활성화되어 있는지 여부 |
 
 ## 라우터 연동
 
