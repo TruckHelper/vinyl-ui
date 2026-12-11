@@ -4,6 +4,7 @@ import { styled } from 'styled-system/jsx';
 
 const Card = styled('div', {
   base: {
+    isolation: 'isolate',
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',

@@ -1,0 +1,116 @@
+---
+title: BottomActions
+description: 스크롤 영역 하단에 붙는 버튼 바 컴포넌트
+---
+
+
+import { BottomActions } from '@bigmobility/vinyl-ui/bottom-actions';
+import { Button } from '@bigmobility/vinyl-ui/button';
+
+`BottomActions`는 버튼의 배치·간격·배경·하단 안전 영역만 담당합니다. 버튼은 `Button`을 직계 자식으로 넣고 `fit="block"`을 줍니다. 스크롤 영역의 하단에 붙어 있고(`position: sticky`), 위쪽은 배경색으로 흐려지는 그라데이션 배경을 가집니다. 투명한 위쪽 영역은 아래 콘텐츠의 클릭을 가로채지 않습니다.
+
+각 예시의 모바일 화면 안을 스크롤해 보세요. 본문이 움직여도 버튼은 화면 하단에 붙어 있습니다.
+
+## 기본 예시
+
+`variant`는 기본 값이 `single`입니다. 버튼 하나가 전체 폭을 채웁니다.
+
+<BottomActionsPreview title="상세 정보">
+  <BottomActions>
+    <Button fit="block">확인</Button>
+  </BottomActions>
+</BottomActionsPreview>
+
+```tsx
+import { BottomActions } from '@bigmobility/vinyl-ui/bottom-actions';
+import { Button } from '@bigmobility/vinyl-ui/button';
+
+export default function BottomActionsExample() {
+  return (
+    <BottomActions>
+      <Button fit="block">확인</Button>
+    </BottomActions>
+  );
+}
+```
+
+## Equal
+
+두 버튼을 같은 폭으로 나눕니다.
+
+<BottomActionsPreview title="변경 내용 확인">
+  <BottomActions variant="equal">
+    <Button
+      variant="neutral"
+      fit="block"
+    >취소</Button>
+    <Button fit="block">확인</Button>
+  </BottomActions>
+</BottomActionsPreview>
+
+```tsx
+<BottomActions variant="equal">
+  <Button
+    variant="neutral"
+    fit="block"
+  >
+    취소
+  </Button>
+  <Button fit="block">확인</Button>
+</BottomActions>
+```
+
+## Weighted
+
+두 버튼 사이의 간격을 제외한 너비를 3:7로 나눕니다. 앞쪽의 보조 버튼이 30%, 뒤쪽의 주요 버튼이 70%를 차지합니다.
+
+<BottomActionsPreview title="신청 정보">
+  <BottomActions variant="weighted">
+    <Button variant="neutral" fit="block">이전</Button>
+    <Button fit="block">다음</Button>
+  </BottomActions>
+</BottomActionsPreview>
+
+```tsx
+<section
+  aria-label="신청 정보"
+  tabIndex={0}
+  style={{ height: '42rem', overflowY: 'auto' }}
+>
+  {children}
+  <BottomActions variant="weighted">
+    <Button variant="neutral" fit="block">이전</Button>
+    <Button fit="block">다음</Button>
+  </BottomActions>
+</section>
+```
+
+## Props
+
+<PropsTable
+  type={{
+    variant: {
+      type: "'single' | 'weighted' | 'equal'",
+      default: "'single'",
+      description: 'single은 버튼 하나가 전체 폭을 채우고, equal은 같은 폭으로, weighted는 두 버튼을 3:7 비율로 배치합니다.',
+    },
+    children: {
+      type: 'ReactNode',
+      description: '배치할 Button 목록. 직계 자식으로 넣고 `fit="block"`을 줌',
+    },
+  }}
+/>
+
+## 접근성
+
+- 레이아웃만 담당하는 `<div>`입니다. 포커스·키보드 동작은 안에 넣은 `Button`이 제공합니다.
+- 화면 하단에 붙어 콘텐츠를 가릴 수 있으므로, 페이지 마지막 콘텐츠가 바에 가려지지 않는지 확인합니다.
+- 노치·홈 인디케이터가 있는 기기에서는 `env(safe-area-inset-*)`만큼 여백이 더해집니다. viewport 메타에 `viewport-fit=cover`가 있어야 적용됩니다.
+
+## 토큰 커스터마이징
+
+BottomActions는 아래 시맨틱 토큰을 참조합니다. ([테마](/docs/theming) 참고).
+
+| 토큰 | 미리보기 | 용도 |
+| --- | --- | --- |
+| `layout.bg-light` | <Swatch token="layout.bg-light" /> | 배경 그라데이션의 끝 색 |
