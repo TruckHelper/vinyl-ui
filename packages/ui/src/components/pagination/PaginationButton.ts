@@ -16,9 +16,11 @@ export const buttonStyle = {
   transitionProperty: 'background-color, color',
   transitionDuration: '0.2s',
   _hover: { backgroundColor: 'layout.bg-light-gray' },
-  _active: {
-    backgroundColor: 'layout.primary-subtle',
-    color: 'text.accent-primary',
+  _enabled: {
+    _active: {
+      backgroundColor: 'layout.primary-subtle',
+      color: 'text.accent-primary',
+    },
   },
   _focusVisible: {
     outline: '2px solid',
