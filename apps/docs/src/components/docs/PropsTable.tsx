@@ -61,14 +61,19 @@ const PropName = styled('code', {
   },
 });
 
-export default function PropsTable({ type }: { type: Record<string, PropDef> }) {
+type PropsTableProps = {
+  type: Record<string, PropDef>;
+  nameLabel?: 'Prop' | 'Option';
+};
+
+export default function PropsTable({ type, nameLabel = 'Prop' }: PropsTableProps) {
   const rows = Object.entries(type);
 
   return (
     <Table>
       <thead>
       <tr>
-        <Th>Prop</Th>
+        <Th>{nameLabel}</Th>
         <Th>Type</Th>
         <Th>Required</Th>
         <Th>Default</Th>

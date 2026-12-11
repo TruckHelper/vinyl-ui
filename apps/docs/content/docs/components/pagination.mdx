@@ -100,11 +100,17 @@ export default function CustomPaginationDemo() {
 
 위 예시는 3페이지에서 시작해 번호를 세 개씩 보여줍니다. 다음 페이지로 이동하면 4~6이, 마지막 페이지로 이동하면 7과 8이 표시됩니다.
 
-### usePagination Props
+### Parameters
 
-훅을 단독으로 사용할 때는 아래 옵션을 객체로 전달합니다. `Pagination`의 자식 컴포넌트에서는 `usePagination(3)`처럼 묶음 크기만 지정해 상위 컴포넌트의 페이지 상태를 사용할 수 있습니다.
+`usePagination`은 옵션 객체 또는 숫자 하나를 받습니다.
+
+- `usePagination({ count: 80, groupSize: 3 })`처럼 옵션 객체를 전달하면 훅이 독립적으로 동작합니다.
+- `Pagination`의 자식 컴포넌트에서 `usePagination(3)`을 호출하면 상위 컴포넌트의 페이지 상태를 사용하고 번호를 3개씩 묶습니다. `usePagination()`처럼 인수를 생략하면 10개씩 묶습니다.
+
+옵션 객체에는 다음 필드를 지정할 수 있습니다.
 
 <PropsTable
+  nameLabel="Option"
   type={{
     count: {
       type: 'number',
@@ -142,7 +148,9 @@ export default function CustomPaginationDemo() {
   }}
 />
 
-### 반환값
+### Returns
+
+`usePagination`은 다음 속성과 함수를 담은 객체를 반환합니다.
 
 | 이름 | 타입 | 설명 |
 | --- | --- | --- |
