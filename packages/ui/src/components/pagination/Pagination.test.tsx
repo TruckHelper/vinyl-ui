@@ -2,11 +2,35 @@ import type { ComponentProps } from 'react';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { Pagination } from './Pagination';
+import {
+  Pagination,
+  PaginationItem,
+  PaginationNextTrigger,
+  PaginationPrevTrigger,
+  usePagination,
+} from '../../pagination';
 
 const context = describe;
 
 type Group = 'desktop' | 'mobile';
+
+function CustomPageNumbers() {
+  const { pages, page, totalPages, disabled } = usePagination(3);
+
+  return (
+    <>
+      <span>{disabled ? '비활성' : `${page} / ${totalPages}`}</span>
+      {pages.map((value) => (
+        <PaginationItem
+          key={value}
+          value={value}
+        >
+          {String(value).padStart(2, '0')}
+        </PaginationItem>
+      ))}
+    </>
+  );
+}
 
 describe('Pagination', () => {
   const handleChangePage = jest.fn();
@@ -76,6 +100,75 @@ describe('Pagination', () => {
     renderPagination({ page: 25 });
 
     expect(pageButton('마지막 페이지, 25 페이지')).toBeInTheDocument();
+  });
+
+  context('with custom children', () => {
+    it('navigates with just the previous and next triggers', async () => {
+      render((
+        <Pagination
+          count={100}
+          page={4}
+          onChangePage={handleChangePage}
+        >
+          <PaginationPrevTrigger>이전</PaginationPrevTrigger>
+          <PaginationNextTrigger>다음</PaginationNextTrigger>
+        </Pagination>
+      ));
+
+      expect(screen.getAllByRole('button')).toHaveLength(2);
+      expect(screen.queryByRole('button', { name: '첫 페이지' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: '마지막 페이지' })).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByText('이전'));
+      await waitFor(() => expect(handleChangePage).toHaveBeenLastCalledWith({ page: 3 }));
+
+      fireEvent.click(screen.getByText('다음'));
+      await waitFor(() => expect(handleChangePage).toHaveBeenLastCalledWith({ page: 5 }));
+    });
+
+    it('renders custom page numbers in groups of three and navigates by value', async () => {
+      render((
+        <Pagination
+          count={100}
+          page={4}
+          onChangePage={handleChangePage}
+        >
+          <CustomPageNumbers />
+        </Pagination>
+      ));
+
+      expect(screen.getByText('4 / 10')).toBeInTheDocument();
+      expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual(['04', '05', '06']);
+      expect(screen.getByRole('button', { name: '4 페이지' })).toHaveAttribute('aria-current', 'page');
+
+      fireEvent.click(screen.getByText('06'));
+      await waitFor(() => expect(handleChangePage).toHaveBeenCalledWith({ page: 6 }));
+    });
+
+    it('disables custom triggers and page numbers together', () => {
+      render((
+        <Pagination
+          count={100}
+          page={4}
+          disabled
+          onChangePage={handleChangePage}
+        >
+          <PaginationPrevTrigger>이전</PaginationPrevTrigger>
+          <CustomPageNumbers />
+          <PaginationNextTrigger>다음</PaginationNextTrigger>
+        </Pagination>
+      ));
+
+      expect(screen.getByText('비활성')).toBeInTheDocument();
+      const buttons = screen.getAllByRole('button');
+
+      expect(buttons).toHaveLength(5);
+      buttons.forEach((button) => {
+        expect(button).toBeDisabled();
+        fireEvent.click(button);
+      });
+      expect(handleChangePage).not.toHaveBeenCalled();
+    });
   });
 
   context('on a group boundary', () => {

@@ -13,6 +13,7 @@ import CaptionDemo from '../docs/CaptionDemo';
 import CheckboxDemo from '../docs/CheckboxDemo';
 import CodeBlock from '../docs/CodeBlock';
 import ComboboxDemo from '../docs/ComboboxDemo';
+import CustomPaginationDemo from '../docs/CustomPaginationDemo';
 import DatePickerDemo from '../docs/DatePickerDemo';
 import DateRangePickerDemo from '../docs/DateRangePickerDemo';
 import EmptyStateDemo from '../docs/EmptyStateDemo';
@@ -92,6 +93,7 @@ const baseComponents: MDXComponents = {
   CheckboxDemo,
   AgreementItemDemo,
   ComboboxDemo,
+  CustomPaginationDemo,
   DatePickerDemo,
   DateRangePickerDemo,
   EmptyStateDemo,
