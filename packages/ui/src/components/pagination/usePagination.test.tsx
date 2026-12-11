@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 
-import { usePagination } from '../../pagination';
+import { Pagination, usePagination } from '../../pagination';
 
 describe('usePagination outside Pagination', () => {
   it('starts on the first page and displays ten page numbers by default', () => {
@@ -93,5 +93,29 @@ describe('usePagination outside Pagination', () => {
     expect(result.current.disabled).toBe(true);
     expect(result.current.page).toBe(1);
     expect(onChangePage).not.toHaveBeenCalled();
+  });
+});
+
+describe('usePagination inside Pagination', () => {
+  it('reads the current group and disabled state from the parent', () => {
+    const { result } = renderHook(() => usePagination(3), {
+      wrapper: ({ children }) => (
+        <Pagination
+          count={100}
+          page={4}
+          disabled
+          onChangePage={jest.fn()}
+        >
+          {children}
+        </Pagination>
+      ),
+    });
+
+    expect(result.current).toMatchObject({
+      page: 4,
+      pages: [4, 5, 6],
+      totalPages: 10,
+      disabled: true,
+    });
   });
 });
