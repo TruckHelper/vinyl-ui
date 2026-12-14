@@ -135,6 +135,11 @@
       "import": "./dist/page-title.js",
       "default": "./dist/page-title.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "import": "./dist/pagination.js",
+      "default": "./dist/pagination.js"
+    },
     "./process": {
       "types": "./dist/process.d.ts",
       "import": "./dist/process.js",
