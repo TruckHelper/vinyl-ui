@@ -23,6 +23,7 @@ export const semanticTokens: SemanticTokens = {
       'bg-issue': { value: '{colors.red.100}' },
       'bg-pending': { value: '{colors.orange.100}' },
       'bg-process': { value: '{colors.blue.100}' },
+      'soft-line': { value: '{colors.black.100}' },
       'default-line': { value: '{colors.black.200}' },
       'strong-line': { value: '{colors.black.500}' },
       'highlight-line': { value: '{colors.navy.300}' },
@@ -58,6 +59,7 @@ export const semanticTokens: SemanticTokens = {
     },
     'button-height': { value: '6rem' },
     'input-height': { value: '4.8rem' },
+    'list-title-width': { value: { base: '10rem', desktop: '16rem' } },
   },
   spacing: {
     grid: {
