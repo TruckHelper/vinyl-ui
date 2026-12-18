@@ -141,7 +141,7 @@ function MergedCellsTable() {
   return (
     <Table
       aria-label="Item quantities"
-      columnWidthRatios={[2, 5, 3]}
+      columnWidths={[2, 5, 3]}
     >
       <TableHeader>
         <TableRow>
@@ -176,12 +176,13 @@ function ColumnWidthTable() {
   return (
     <Table
       aria-label="Applications"
-      columnWidthRatios={[2, 5, 3]}
+      columnWidths={['6rem', 2, 3, '100px']}
     >
       <TableHeader>
         <TableRow>
           <TableHeaderCell>번호</TableHeaderCell>
           <TableHeaderCell>이름</TableHeaderCell>
+          <TableHeaderCell>신청일</TableHeaderCell>
           <TableHeaderCell>상태</TableHeaderCell>
         </TableRow>
       </TableHeader>
@@ -190,6 +191,7 @@ function ColumnWidthTable() {
           <TableRow key={row.id}>
             <TableCell>{row.id}</TableCell>
             <TableCell>{row.name}</TableCell>
+            <TableCell>{row.date}</TableCell>
             <TableCell>{row.status}</TableCell>
           </TableRow>
         ))}

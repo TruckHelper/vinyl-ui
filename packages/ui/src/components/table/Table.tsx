@@ -12,6 +12,9 @@ const Wrapper = styled('div', {
     borderRadius: '8',
     overflowX: 'auto',
     backgroundColor: 'layout.bg-light',
+    '&:has(> table > colgroup > col[data-column-width])': {
+      containerType: 'inline-size',
+    },
   },
 });
 
@@ -26,20 +29,23 @@ const Container = styled('table', {
     borderCollapse: 'separate',
     borderSpacing: 0,
     '&:has(> colgroup > col:not([data-column-width]))': fixedLayout,
-    '@supports (width: attr(data-column-width type(<percentage>)))': {
+    '@supports (width: attr(data-column-width type(<length-percentage>)))': {
       '&:has(> colgroup)': fixedLayout,
+      '&[data-fixed-columns]': { width: '0' },
     },
   },
 });
 
 const Column = styled('col', {
   base: {
-    width: 'attr(data-column-width type(<percentage>), auto)',
+    width: 'attr(data-column-width type(<length-percentage>), auto)',
   },
 });
 
+export type TableColumnWidth = number | `${number}px` | `${number}rem` | 'auto';
+
 export type TableProps = {
-  columnWidthRatios?: readonly number[];
+  columnWidths?: readonly TableColumnWidth[];
   'aria-label'?: string;
   'aria-labelledby'?: string;
   className?: string;
@@ -47,17 +53,18 @@ export type TableProps = {
 };
 
 export function Table({
-  columnWidthRatios = [],
+  columnWidths = [],
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   className,
   children,
 }: TableProps) {
-  const widths = calculateColumnWidths(columnWidthRatios);
+  const { widths, allFixed } = calculateColumnWidths(columnWidths);
 
   return (
     <Wrapper className={className}>
       <Container
+        data-fixed-columns={allFixed ? '' : undefined}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
       >

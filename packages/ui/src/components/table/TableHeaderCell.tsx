@@ -12,6 +12,7 @@ const Container = styled('th', {
     padding: '12',
     color: 'text.heading',
     textAlign: 'left',
+    overflow: 'hidden',
   },
 });
 
