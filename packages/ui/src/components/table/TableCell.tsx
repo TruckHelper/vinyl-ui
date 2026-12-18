@@ -8,6 +8,7 @@ const Container = styled('td', {
     padding: '12',
     color: 'text.default',
     textAlign: 'left',
+    overflow: 'hidden',
   },
 });
 

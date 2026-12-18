@@ -38,7 +38,7 @@ describe('Table', () => {
   context('with merged headers', () => {
     it('assigns widths to individual columns in body order', () => {
       render((
-        <Table columnWidthRatios={[2, 5, 3]}>
+        <Table columnWidths={[2, 5, 3]}>
           <TableHeader>
             <TableRow>
               <TableHeaderCell colSpan={2}>Details</TableHeaderCell>
@@ -72,10 +72,47 @@ describe('Table', () => {
     });
   });
 
+  context('with fixed and proportional columns', () => {
+    it('divides remaining space after reserving fixed widths', () => {
+      render(<Table columnWidths={['6rem', 2, 5, '120px']} />);
+
+      const columns = screen.getByRole('table').querySelectorAll('col');
+
+      expect(columns[0]).toHaveAttribute('data-column-width', '6rem');
+      expect(columns[1]).toHaveAttribute('data-column-width', 'calc((100cqw - 6rem - 120px) * 2 / 7)');
+      expect(columns[2]).toHaveAttribute('data-column-width', 'calc((100cqw - 6rem - 120px) * 5 / 7)');
+      expect(columns[3]).toHaveAttribute('data-column-width', '120px');
+    });
+  });
+
+  context('with fixed widths only', () => {
+    it('keeps fixed columns from stretching to fill table wrapper', () => {
+      render(<Table columnWidths={['64px', '12.5rem']} />);
+
+      const table = screen.getByRole('table');
+      const columns = table.querySelectorAll('col');
+
+      expect(table).toHaveAttribute('data-fixed-columns');
+      expect(columns[0]).toHaveAttribute('data-column-width', '64px');
+      expect(columns[1]).toHaveAttribute('data-column-width', '12.5rem');
+    });
+  });
+
+  context('with auto and numeric widths', () => {
+    it('counts auto as one share', () => {
+      render(<Table columnWidths={['auto', 3]} />);
+
+      const columns = screen.getByRole('table').querySelectorAll('col');
+
+      expect(columns[0]).toHaveAttribute('data-column-width', '25%');
+      expect(columns[1]).toHaveAttribute('data-column-width', '75%');
+    });
+  });
+
   context('when column ratios change', () => {
     it('recalculates widths for remaining columns', () => {
       const { rerender } = render((
-        <Table columnWidthRatios={[2, 5, 3]}>
+        <Table columnWidths={[2, 5, 3]}>
           <TableBody>
             <TableRow>
               <TableCell>1</TableCell>
@@ -87,7 +124,7 @@ describe('Table', () => {
       ));
 
       rerender((
-        <Table columnWidthRatios={[0.5, 1.5]}>
+        <Table columnWidths={[0.5, 1.5]}>
           <TableBody>
             <TableRow>
               <TableCell>1</TableCell>
@@ -105,11 +142,11 @@ describe('Table', () => {
     });
 
     it('restores automatic sizing after clearing ratios', () => {
-      const { rerender } = render(<Table columnWidthRatios={[1, 1]} />);
+      const { rerender } = render(<Table columnWidths={['6rem', 'auto']} />);
 
       expect(screen.getByRole('table').querySelectorAll('col')).toHaveLength(2);
 
-      rerender(<Table columnWidthRatios={[]} />);
+      rerender(<Table columnWidths={[]} />);
 
       expect(screen.getByRole('table').querySelector('colgroup')).toBeNull();
     });
@@ -117,7 +154,7 @@ describe('Table', () => {
 
   context('with invalid ratios', () => {
     it('replaces each invalid weight with one', () => {
-      render(<Table columnWidthRatios={[0, -1, NaN, Infinity, 6]} />);
+      render(<Table columnWidths={[0, -1, NaN, Infinity, 6]} />);
 
       const columns = screen.getByRole('table').querySelectorAll('col');
 

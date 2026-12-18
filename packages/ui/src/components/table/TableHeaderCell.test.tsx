@@ -36,7 +36,7 @@ describe('TableHeaderCell', () => {
       const handleChangeSort = jest.fn();
 
       render((
-        <Table columnWidthRatios={[1]}>
+        <Table columnWidths={[1]}>
           <TableHeader>
             <TableRow>
               <DateHeader
