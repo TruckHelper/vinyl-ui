@@ -8,7 +8,7 @@ export const ListTitle = styled('div', {
   base: {
     textStyle: 'body.medium-light',
     flexShrink: 0,
-    width: '10rem',
+    width: 'list-title-width',
     color: 'text.default',
     overflowWrap: 'break-word',
   },

@@ -161,7 +161,7 @@ export default function ListActionExample() {
 | --- | --- | --- |
 | `List` | `ul` | 목록 전체 |
 | `ListItem` | `li` | 항목 한 줄 |
-| `ListTitle` | `div` | 항목 제목(폭 100px 고정) |
+| `ListTitle` | `div` | 항목 제목. 기본 너비는 모바일·태블릿에서 100px, 데스크톱에서 160px |
 | `ListValue` | `div` | 항목 값 |
 | `ListAction` | `div` | 값 안에서 텍스트와 버튼을 가로로 배치 |
 
@@ -177,5 +177,6 @@ List는 아래 시맨틱 토큰을 참조합니다. ([테마](/docs/theming) 참
 
 | 토큰 | 미리보기 | 용도 |
 | --- | --- | --- |
+| `sizes.list-title-width` | 10rem / 16rem | 모바일·태블릿 / 데스크톱 제목 너비 |
 | `text.default` | <Swatch token="text.default" /> | 제목·값 텍스트 |
 | `layout.default-line` | <Swatch token="layout.default-line" /> | 항목 사이 점선 |
